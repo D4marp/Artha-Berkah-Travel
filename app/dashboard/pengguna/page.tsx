@@ -1,8 +1,8 @@
 "use client";
 
-import { Check, Copy, KeyRound, Trash2, UserPlus } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { DashboardFrame, type FrameContext } from "@/components/dashboard/frame";
+import { CheckIcon, CopyIcon, KeyIcon, TrashIcon, UserPlusIcon } from "@/components/icons";
 import { UnauthorizedError, authedFetch } from "@/lib/api";
 
 type Account = { username: string; name: string; role: string; root: boolean; created_at: string };
@@ -15,7 +15,7 @@ const fmt = (iso: string) => new Date(iso).toLocaleString("id-ID", { dateStyle: 
 export default function PenggunaPage() {
   return (
     <DashboardFrame active="pengguna" title="Pengguna" subtitle="Undang dan kelola akun yang bisa masuk ke dashboard.">
-      {(ctx) => (ctx.user.role === "admin" ? <Manager {...ctx} /> : <p className="panel" style={{ padding: 24 }}>Halaman ini khusus administrator.</p>)}
+      {(ctx) => (ctx.user.role === "admin" ? <Manager {...ctx} /> : <p className="panel p-6">Halaman ini khusus administrator.</p>)}
     </DashboardFrame>
   );
 }
@@ -37,7 +37,7 @@ function Manager({ user, flash, onUnauthorized }: FrameContext) {
       setError("");
     } catch (err) {
       if (err instanceof UnauthorizedError) return onUnauthorized();
-      setError("Server tidak dapat dihubungi.");
+      setError(err instanceof TypeError ? "Server tidak dapat dihubungi." : (err as Error).message);
     }
   }, [onUnauthorized]);
 
@@ -102,7 +102,7 @@ function Manager({ user, flash, onUnauthorized }: FrameContext) {
     <>
       <section className="panel mb-5 p-5 md:p-6">
         <div className="mb-4">
-          <div><h2 className="text-base font-bold">Undang pengguna baru</h2><p className="mt-1 max-w-2xl text-sm text-slate-600">Buat kode sekali pakai, lalu kirim tautannya lewat jalur pribadi (WhatsApp pribadi, bukan grup). Kode berlaku 24 jam.</p></div>
+          <div><h2 className="text-lg">Undang pengguna baru</h2><p className="mt-1 max-w-2xl text-sm text-slate-600">Buat kode sekali pakai, lalu kirim tautannya lewat jalur pribadi (WhatsApp pribadi, bukan grup). Kode berlaku 24 jam.</p></div>
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <label className="flex items-center gap-2 text-sm font-semibold text-slate-700">Peran
@@ -111,16 +111,16 @@ function Manager({ user, flash, onUnauthorized }: FrameContext) {
               <option value="admin">Administrator (akses penuh)</option>
             </select>
           </label>
-          <button className="btn btn-primary" onClick={createInvite} disabled={busy}><UserPlus size={17} /> {busy ? "Membuat..." : "Buat kode undangan"}</button>
+          <button className="btn btn-primary" onClick={createInvite} disabled={busy}><UserPlusIcon /> {busy ? "Membuat..." : "Buat kode undangan"}</button>
         </div>
 
         {fresh && (
-          <div className="mt-5 rounded-xl border border-amber-300 bg-amber-50 p-4" role="status">
-            <p className="text-sm font-bold text-amber-900">Kode hanya tampil sekali ini. Salin sekarang.</p>
+          <div className="mt-5 rounded-2xl border border-amber-200 bg-amber-50 p-4" role="status">
+            <p className="text-sm font-semibold text-amber-900">Kode hanya tampil sekali ini. Salin sekarang.</p>
             <div className="mt-3 flex flex-wrap items-center gap-2">
-              <code className="rounded-lg bg-white px-4 py-3 text-lg font-bold tracking-widest text-slate-900 ring-1 ring-amber-200" style={{ fontFamily: "ui-monospace, Menlo, monospace" }}>{fresh.code}</code>
-              <button className="btn btn-outline" onClick={() => copy(fresh.code, "code")}>{copied === "code" ? <Check size={16} /> : <Copy size={16} />} Salin kode</button>
-              <button className="btn btn-primary" onClick={() => copy(link, "link")}>{copied === "link" ? <Check size={16} /> : <Copy size={16} />} Salin tautan undangan</button>
+              <code className="rounded-xl bg-white px-4 py-3 text-lg font-semibold tracking-widest text-slate-900 ring-1 ring-amber-200" style={{ fontFamily: "ui-monospace, Menlo, monospace" }}>{fresh.code}</code>
+              <button className="btn btn-quiet" onClick={() => copy(fresh.code, "code")}>{copied === "code" ? <CheckIcon /> : <CopyIcon />} Salin kode</button>
+              <button className="btn btn-primary" onClick={() => copy(link, "link")}>{copied === "link" ? <CheckIcon /> : <CopyIcon />} Salin tautan undangan</button>
             </div>
             <p className="mt-3 break-all text-xs text-slate-600">{link}</p>
             <p className="mt-1 text-xs text-slate-600">Peran: <strong>{roleLabel(fresh.role)}</strong> · kedaluwarsa {fmt(fresh.expires_at)} · sekali pakai</p>
@@ -130,47 +130,30 @@ function Manager({ user, flash, onUnauthorized }: FrameContext) {
 
       {invites.length > 0 && (
         <section className="panel mb-5">
-          <div className="panel-heading"><div><h2>Undangan aktif</h2><p>Belum dipakai dan belum kedaluwarsa</p></div></div>
-          <div className="table-scroll">
-            <table>
-              <thead><tr><th>Peran</th><th>Dibuat oleh</th><th>Kedaluwarsa</th><th /></tr></thead>
-              <tbody>
-                {invites.map((inv) => (
-                  <tr key={inv.id}>
-                    <td><KeyRound size={14} style={{ display: "inline", marginRight: 6 }} />{roleLabel(inv.role)}</td>
-                    <td>{inv.created_by}</td>
-                    <td>{fmt(inv.expires_at)}</td>
-                    <td><button className="grid h-9 place-items-center rounded-lg px-3 text-sm font-bold text-red-600 hover:bg-red-50" onClick={() => revoke(inv)}>Cabut</button></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <div className="px-5 py-4"><h2 className="text-lg">Undangan aktif</h2><p className="text-sm text-slate-500">Belum dipakai dan belum kedaluwarsa</p></div>
+          <ul className="divide-y divide-slate-200 border-t border-slate-200">
+            {invites.map((inv) => (
+              <li key={inv.id} className="flex items-center gap-3 px-5 py-3">
+                <KeyIcon className="size-5 text-slate-500" />
+                <p className="flex-1"><strong className="text-slate-900">{roleLabel(inv.role)}</strong><span className="block text-sm text-slate-500">Dibuat {inv.created_by}, berlaku sampai {fmt(inv.expires_at)}</span></p>
+                <button className="h-11 rounded-full px-4 font-medium text-red-700 hover:bg-red-50" onClick={() => revoke(inv)}>Cabut</button>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 
       <section className="panel">
-        <div className="panel-heading"><div><h2>Akun terdaftar</h2><p>{error || `${users?.length ?? 0} akun`}</p></div></div>
-        <div className="table-scroll">
-          <table>
-            <thead><tr><th>Nama</th><th>Username</th><th>Peran</th><th>Dibuat</th><th /></tr></thead>
-            <tbody>
-              {(users ?? []).map((acc) => (
-                <tr key={acc.username}>
-                  <td><strong>{acc.name}</strong>{acc.username === user.username && <span className="status gray" style={{ marginLeft: 8 }}>Anda</span>}</td>
-                  <td>{acc.username}</td>
-                  <td>{roleLabel(acc.role)}{acc.root && <span className="status gold" style={{ marginLeft: 8 }}>Utama</span>}</td>
-                  <td>{acc.root ? "Konfigurasi server" : fmt(acc.created_at)}</td>
-                  <td>
-                    {!acc.root && acc.username !== user.username && (
-                      <button className="grid size-9 place-items-center rounded-lg text-red-600 hover:bg-red-50" aria-label={`Hapus ${acc.username}`} onClick={() => remove(acc)}><Trash2 size={17} /></button>
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <div className="px-5 py-4"><h2 className="text-lg">Akun terdaftar</h2><p className="text-sm text-slate-500">{error || `${users?.length ?? 0} akun`}</p></div>
+        <ul className="divide-y divide-slate-200 border-t border-slate-200">
+          {(users ?? []).map((acc) => (
+            <li key={acc.username} className="flex min-h-[68px] items-center gap-3 px-5 py-3">
+              <p className="min-w-0 flex-1"><strong className="text-slate-900">{acc.name}</strong>{acc.username === user.username && <span className="status gray ml-2">Anda</span>}<span className="block truncate text-sm text-slate-500">{acc.username}{!acc.root && `, dibuat ${fmt(acc.created_at)}`}</span></p>
+              <span className={`status ${acc.role === "admin" ? "gold" : "gray"}`}>{roleLabel(acc.role)}</span>
+              {!acc.root && acc.username !== user.username && <button className="icon-btn hover:bg-red-50 hover:text-red-700" aria-label={`Hapus ${acc.username}`} onClick={() => remove(acc)}><TrashIcon /></button>}
+            </li>
+          ))}
+        </ul>
         {!users && !error && <div className="empty-state">Memuat...</div>}
       </section>
       <p className="mt-4 text-sm text-slate-500">Akun utama berasal dari konfigurasi server dan tidak bisa dihapus dari sini. Untuk mengganti peran seseorang, hapus akunnya lalu undang ulang.</p>

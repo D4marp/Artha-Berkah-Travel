@@ -1,10 +1,13 @@
 import type { MetadataRoute } from "next";
-import { cars } from "@/data/cars";
+import { getCars } from "@/lib/server/cars";
 import { SITE_URL } from "@/lib/site";
 
 const siteUrl = SITE_URL;
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const cars = await getCars();
   const pages = ["", "/armada", "/layanan", "/tentang", "/faq", "/kontak"];
   return [
     ...pages.map((p) => ({ url: `${siteUrl}${p}`, changeFrequency: "weekly" as const, priority: p === "" ? 1 : 0.7 })),

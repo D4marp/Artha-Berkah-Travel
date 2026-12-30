@@ -1,10 +1,6 @@
-import { apiBase } from "@/lib/api";
+// Foto mobil: berkas di public ("/fleet-mpv.jpg"), unggahan lokal ("/api/uploads/x.jpg"), atau URL https
+// (Supabase Storage). Dua yang terakhir dimuat apa adanya, tanpa pengoptimal gambar Next.js.
+export const carImage = (src: string) => ({ src, unoptimized: src.startsWith("/api/uploads/") || src.startsWith("https://") });
 
-// Foto mobil bisa berupa file di folder public ("/fleet-mpv.jpg"), foto yang diunggah lewat
-// dashboard ("/api/uploads/xxx.jpg", disajikan oleh backend), atau URL https eksternal.
-// Dua yang terakhir dimuat apa adanya (tanpa pengoptimal gambar Next.js).
-export function carImage(src: string): { src: string; unoptimized: boolean } {
-  if (src.startsWith("/api/uploads/")) return { src: apiBase().replace(/\/api$/, "") + src, unoptimized: true };
-  if (src.startsWith("https://")) return { src, unoptimized: true };
-  return { src, unoptimized: false };
-}
+// Foto bawaan ini dipakai banyak mobil, jadi halaman memberi tahu bahwa itu ilustrasi.
+export const isStockPhoto = (src: string) => ["/fleet-suv.jpg", "/fleet-mpv.jpg", "/fleet-van.jpg"].includes(src);

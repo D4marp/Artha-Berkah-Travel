@@ -1,60 +1,42 @@
-# Deploy produksi — Artha Berkah Travel
+# Memasang ke Vercel dan Supabase
 
-Dua bagian: **frontend Next.js** dan **backend Go**. Backend wajib diberi variabel environment aman; tanpa itu ia menolak start (disengaja).
+Situs, dashboard, dan API berjalan di satu proyek Vercel. Tidak perlu VPS.
 
-## 1. Backend (Go API)
+## 1. Supabase
 
-Environment wajib (`APP_ENV=production`):
+1. Buat proyek baru, pilih region Singapore.
+2. Buka **SQL Editor**, tempel isi `supabase/schema.sql`, lalu jalankan. Aman dijalankan ulang.
+3. Opsional: periksa harga di `supabase/seed.sql`, lalu jalankan untuk mengisi 13 mobil awal. Bila dilewati, tambahkan mobil lewat dashboard.
+4. Buka **Project Settings > API Keys**. Catat Project URL dan **secret key** (`sb_secret_...`).
 
-| Variabel | Keterangan |
+Secret key memberi akses penuh ke data. Simpan hanya di Vercel, jangan di kode, chat, atau variabel berawalan `NEXT_PUBLIC_`.
+
+## 2. Vercel
+
+1. **Add New > Project**, pilih repo ini. Pengaturan build tidak perlu diubah.
+2. Isi **Environment Variables**:
+
+| Nama | Isi |
 | --- | --- |
-| `APP_ENV` | `production`. Menonaktifkan akun demo. |
-| `AUTH_SECRET` | Minimal 32 karakter acak. Buat: `openssl rand -hex 32` |
-| `ADMIN_PASSWORD` | Minimal 12 karakter, acak (nilai lemah ditolak server). Password login admin. |
-| `ADMIN_USERNAME` | Opsional, default `admin`. |
-| `ADMIN_NAME` | Opsional, nama tampil di dashboard. |
-| `CORS_ORIGIN` | Domain frontend, mis. `https://presisirencar.com` (pisahkan koma bila lebih dari satu). |
-| `DATA_DIR` | Folder data (daftar mobil + foto), mis. `/var/lib/presisi`. **Harus di disk persisten (volume).** |
-| `TRUST_PROXY` | `1` jika di belakang proxy/PaaS (Railway, Fly, Nginx) agar rate limit memakai IP asli. |
-| `PORT` | Default `8080`. |
+| `SUPABASE_URL` | Project URL |
+| `SUPABASE_SECRET_KEY` | Secret key |
+| `AUTH_SECRET` | Hasil `openssl rand -hex 32` |
+| `ADMIN_USERNAME` | Nama login administrator |
+| `ADMIN_NAME` | Nama yang tampil di dashboard |
+| `ADMIN_PASSWORD` | Minimal 12 karakter, tanpa nama usaha atau kata umum. Jangan pakai password lama |
+| `NEXT_PUBLIC_SITE_URL` | Alamat situs, diisi setelah domain aktif |
 
-Jalankan: `cd backend && go build -o api . && ./api` atau pakai `backend/Dockerfile` (belum diuji di mesin ini).
+3. **Settings > Functions**: pilih region Singapore (`sin1`) agar dekat dengan Supabase.
+4. Deploy. Variabel yang diubah baru berlaku setelah **Redeploy**.
 
-## 2. Frontend (Next.js)
+## 3. Periksa
 
-Variabel ini dibaca saat **build**:
+1. `/api/health` menampilkan status ok.
+2. Login di `/login`, tambah satu mobil beserta fotonya, lalu lihat di `/armada`.
+3. Buat undangan staf di **Dashboard > Pengguna**.
 
-| Variabel | Contoh |
-| --- | --- |
-| `NEXT_PUBLIC_API_URL` | `https://api.presisirencar.com/api` |
-| `NEXT_PUBLIC_SITE_URL` | `https://presisirencar.com` (untuk sitemap, robots, Open Graph) |
+## Bila ada masalah
 
-`npm ci && npm run build && npm start`. Di Vercel cukup isi dua variabel di atas.
-
-## 2b. Mengisi data asli klien (`data/business.ts`)
-
-Beranda sengaja **tidak** menampilkan klaim yang belum terbukti. Isi file ini dengan data asli:
-
-| Isi | Efek di website |
-| --- | --- |
-| `googleSummary = { rating: 4.8, count: 87 }` | Menampilkan badge "4.8 ★ Google Review" di strip kepercayaan dan bagian ulasan. Isi hanya dengan angka dari Google Business Profile. |
-| `reviews = [{ author, tag, rating, text }]` | Menampilkan kartu ulasan. Salin dari Google Maps dengan izin pemberi ulasan. Kosong = tampil tautan ke Google Maps. |
-| `deliveryOptions[].fee` | Biaya antar per lokasi di estimator. `null` = tampil "Dikonfirmasi CS" dan tidak masuk total. `0` = "Gratis". |
-| `DRIVER_FEE_PER_DAY` | Harus sama dengan backend (`backend/main.go`, 250000). |
-
-## 3. Checklist sebelum go-live
-
-- [ ] `AUTH_SECRET` dan `ADMIN_PASSWORD` produksi sudah diatur (bukan nilai contoh).
-- [ ] Login dengan akun demo (`admin / Presisi#2026`) harus **gagal** di produksi.
-- [ ] `CORS_ORIGIN` = domain frontend persis (dengan `https://`).
-- [ ] Volume untuk `DATA_DIR` terpasang; lakukan backup berkala (data = file JSON).
-- [ ] HTTPS aktif di frontend dan API.
-- [ ] Login ke `/dashboard`, tambah mobil uji dengan foto, cek tampil di website, lalu hapus.
-
-## 4. Batasan yang diketahui (prototype → produksi)
-
-- Penyimpanan berupa **file JSON dan folder foto**, cukup untuk katalog puluhan mobil di satu server.
-- Akun utama berasal dari environment. Admin menambah akun lain lewat **undangan** di dashboard (menu Pengguna): kode sekali pakai berlaku 24 jam, dan pendaftaran hanya di `/daftar` (tidak ditautkan dari mana pun, tidak diindeks). Tidak ada pendaftaran terbuka.
-- Token login disimpan di `localStorage` (berlaku 12 jam). Untuk keamanan lebih tinggi gunakan cookie `HttpOnly`.
-- Harga dan status mobil diubah lewat dashboard (tanpa deploy). `data/cars.ts` di frontend hanya data cadangan saat API tidak terjangkau.
-- Pemesanan lewat WhatsApp; website tidak menyimpan data pelanggan.
+- **Login gagal dengan pesan server belum siap (503):** ada variabel yang kosong atau terlalu lemah.
+- **Semua orang keluar dari dashboard:** `AUTH_SECRET` atau `ADMIN_PASSWORD` berubah. Login lagi.
+- **Cadangan data:** paket gratis Supabase tidak menyediakan backup otomatis yang bisa diunduh. Ekspor tabel `cars` secara berkala dari Table Editor.

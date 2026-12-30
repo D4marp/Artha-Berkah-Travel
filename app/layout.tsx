@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Geist } from "next/font/google";
 import "./globals.css";
-import { FloatingWhatsApp } from "@/components/floating-whatsapp";
 import { BRAND_NAME, BRAND_TAGLINE, MAPS_URL } from "@/data/business";
 import { SITE_URL } from "@/lib/site";
 
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
 
 const siteUrl = SITE_URL;
 const description =
@@ -21,7 +20,7 @@ export const metadata: Metadata = {
     siteName: BRAND_NAME,
     title: `${BRAND_NAME} | Rental Mobil & Travel Semarang`,
     description,
-    images: [{ url: "/hero-presisi.jpg", width: 1600, height: 900, alt: `Armada ${BRAND_NAME} di Semarang` }],
+    images: [{ url: "/fleet-van.jpg", width: 1600, height: 900, alt: `Armada ${BRAND_NAME} di Semarang` }],
   },
   twitter: { card: "summary_large_image" },
 };
@@ -35,7 +34,7 @@ const businessSchema = {
   url: siteUrl,
   telephone: "+6281362218168",
   logo: `${siteUrl}/apple-icon.png`,
-  image: `${siteUrl}/hero-presisi.jpg`,
+  image: `${siteUrl}/fleet-van.jpg`,
   address: {
     "@type": "PostalAddress",
     streetAddress: "Jl. Sukun I No.46, Srondol Wetan, Banyumanik",
@@ -50,10 +49,9 @@ const businessSchema = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="id" data-scroll-behavior="smooth" className={jakarta.variable}>
+    <html lang="id" data-scroll-behavior="smooth" className={geist.variable}>
       <body>
         {children}
-        <FloatingWhatsApp />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessSchema) }} />
       </body>
     </html>

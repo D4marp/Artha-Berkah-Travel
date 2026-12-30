@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/data/business";
 import { waLink } from "@/lib/rental";
+import { CloseIcon, MenuIcon, PhoneIcon, WhatsAppIcon } from "./icons";
 import { Logo } from "./logo";
 
 const links = [
@@ -18,46 +18,37 @@ const links = [
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const current = (href: string) => (pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined);
 
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
   }, [open]);
 
-  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
-  const order = waLink("saya ingin sewa mobil. Mohon info unit yang tersedia.");
-
   return (
-    <header className={`sticky top-0 z-40 border-b bg-white transition-colors ${scrolled || open ? "border-slate-200" : "border-transparent"}`}>
+    <header className="sticky top-0 z-40 bg-white">
       <div className="wrap flex h-[72px] items-center justify-between gap-6">
         <Logo />
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Utama">
           {links.map(([href, label]) => (
-            <Link href={href} key={href} aria-current={isActive(href) ? "page" : undefined} className="rounded-lg px-3.5 py-2 text-[15px] font-medium text-slate-600 transition-colors hover:text-slate-900 aria-[current=page]:bg-brand-50 aria-[current=page]:text-brand-700">{label}</Link>
+            <Link href={href} key={href} aria-current={current(href)} className="rounded-full px-4 py-2 text-[15px] font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 aria-[current=page]:bg-slate-100 aria-[current=page]:text-slate-900">{label}</Link>
           ))}
         </nav>
-        <div className="hidden items-center gap-5 lg:flex">
-          <a href={PHONE_HREF} className="hidden text-[15px] font-medium text-slate-700 tabular-nums hover:text-slate-900 xl:block">{PHONE_DISPLAY}</a>
-          <a className="btn btn-primary" href={order} target="_blank" rel="noreferrer">Pesan via WhatsApp</a>
-        </div>
-        <button className="-mr-2 grid size-11 place-items-center rounded-lg text-slate-900 lg:hidden" onClick={() => setOpen(!open)} aria-label={open ? "Tutup navigasi" : "Buka navigasi"} aria-expanded={open}>{open ? <X /> : <Menu />}</button>
+        <a className="btn btn-primary hidden lg:inline-flex" href={waLink("saya ingin sewa mobil. Mohon info unit yang tersedia.")} target="_blank" rel="noreferrer"><WhatsAppIcon /> Pesan sekarang</a>
+        <button className="grid size-11 place-items-center rounded-full bg-slate-100 text-slate-900 transition-colors hover:bg-slate-200 lg:hidden" onClick={() => setOpen(!open)} aria-label={open ? "Tutup navigasi" : "Buka navigasi"} aria-expanded={open}>{open ? <CloseIcon className="size-6" /> : <MenuIcon className="size-6" />}</button>
       </div>
       {open && (
-        <nav className="absolute inset-x-0 top-full border-b border-slate-200 bg-white shadow-lg lg:hidden" aria-label="Utama">
-          <div className="wrap pt-2 pb-5">
-            {links.map(([href, label]) => <Link href={href} onClick={() => setOpen(false)} key={href} aria-current={isActive(href) ? "page" : undefined} className="block border-b border-slate-100 py-3.5 text-base font-medium text-slate-800 aria-[current=page]:text-brand-700">{label}</Link>)}
-            <a className="btn btn-primary btn-lg mt-5 w-full" href={order} target="_blank" rel="noreferrer">Pesan via WhatsApp</a>
+        <nav className="absolute inset-x-0 top-full h-[calc(100dvh-72px)] overflow-y-auto bg-white lg:hidden" aria-label="Utama">
+          <div className="wrap flex flex-col gap-1 pt-2 pb-28">
+            {links.map(([href, label]) => <Link href={href} onClick={() => setOpen(false)} key={href} aria-current={current(href)} className="rounded-2xl px-4 py-3.5 text-xl font-medium text-slate-900 aria-[current=page]:bg-slate-100">{label}</Link>)}
+            <a className="mt-4 flex items-center gap-3 rounded-2xl border border-slate-200 px-4 py-4 text-lg font-medium text-slate-900 tabular-nums" href={PHONE_HREF}><PhoneIcon className="size-5 text-brand-700" /> {PHONE_DISPLAY}</a>
           </div>
         </nav>
       )}

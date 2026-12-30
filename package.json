@@ -1,21 +1,21 @@
 {
-  "name": "presisi-rencar",
+  "name": "artha-berkah-travel",
   "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "dev:api": "cd backend && go run .",
     "build": "next build",
     "start": "next start",
-    "typecheck": "tsc --noEmit",
-    "test:api": "cd backend && go test ./..."
+    "typecheck": "next typegen && tsc --noEmit",
+    "test:api": "node scripts/test-api.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "2.121.0",
     "@tailwindcss/postcss": "4.3.3",
-    "lucide-react": "^0.468.0",
     "next": "16.5.3",
     "react": "19.3.0",
     "react-dom": "19.3.0",
+    "server-only": "0.0.1",
     "tailwindcss": "4.3.3"
   },
   "devDependencies": {

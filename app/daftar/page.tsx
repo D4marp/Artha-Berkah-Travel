@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { FormEvent, Suspense, useState } from "react";
 import { AuthShell, PasswordToggle } from "@/components/auth-shell";
 import { BRAND_NAME } from "@/data/business";
-import { apiBase } from "@/lib/api";
+import { API } from "@/lib/api";
 
 export default function DaftarPage() {
   return (
@@ -36,7 +36,7 @@ function Form() {
     }
     setBusy(true);
     try {
-      const res = await fetch(`${apiBase()}/auth/register`, {
+      const res = await fetch(`${API}/auth/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ invite_code: code, name, username, password }),
@@ -70,7 +70,7 @@ function Form() {
         {error && <p className="form-error" role="alert">{error}</p>}
         <button className="btn btn-lg btn-primary" disabled={busy}>{busy ? "Membuat akun..." : "Buat akun"}</button>
       </form>
-      <Link href="/login" className="link mt-8 text-sm">Sudah punya akun? Masuk</Link>
+      <Link href="/login" className="link mt-8 inline-block">Sudah punya akun? Masuk</Link>
     </AuthShell>
   );
 }

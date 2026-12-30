@@ -1,15 +1,12 @@
-import { ChevronDown } from "lucide-react";
+import { PlusIcon } from "./icons";
 
 export function FaqList({ items }: { items: [string, string][] }) {
   return (
-    <div className="divide-y divide-slate-200 border-y border-slate-200">
+    <div className="grid gap-3">
       {items.map(([q, a]) => (
-        <details key={q} className="group">
-          <summary className="flex list-none items-center justify-between gap-6 py-5 text-[17px] font-semibold text-slate-900 hover:text-brand-700 [&::-webkit-details-marker]:hidden">
-            {q}
-            <ChevronDown className="size-5 shrink-0 text-slate-400 transition-transform group-open:rotate-180" aria-hidden />
-          </summary>
-          <p className="max-w-2xl pr-10 pb-6 leading-relaxed text-slate-600">{a}</p>
+        <details key={q} className="group rounded-2xl bg-slate-50 transition-colors open:bg-slate-100">
+          <summary className="flex list-none items-center justify-between gap-6 rounded-2xl px-5 py-4 text-[17px] font-medium text-slate-900 md:px-6 md:py-5 [&::-webkit-details-marker]:hidden">{q}<PlusIcon className="size-6 text-slate-500 transition-transform group-open:rotate-45" /></summary>
+          <p className="max-w-2xl px-5 pb-5 leading-relaxed md:px-6 md:pb-6">{a}</p>
         </details>
       ))}
     </div>

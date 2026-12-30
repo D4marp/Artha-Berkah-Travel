@@ -4,7 +4,7 @@ export const faqGroups: { id: string; title: string; items: [string, string][] }
     title: "Pemesanan dan syarat",
     items: [
       ["Apa syarat menyewa mobil?", "Untuk lepas kunci, siapkan KTP, SIM A aktif, dan dokumen pendukung. Untuk sewa dengan driver cukup data pemesan. Syarat bisa berbeda menurut jenis mobil dan durasi."],
-      ["Apakah tersedia driver?", "Ya. Semua mobil bisa disewa dengan driver. Hiace dan Alphard selalu termasuk driver."],
+      ["Apakah tersedia driver?", "Ya. Semua mobil bisa disewa dengan driver. Minibus dan mobil executive selalu termasuk driver."],
       ["Bisa pesan mendadak?", "Bisa selama unitnya tersedia. Pilihan mobil lebih banyak jika Anda memesan paling lambat sehari sebelumnya."],
     ],
   },

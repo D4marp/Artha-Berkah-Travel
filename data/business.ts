@@ -13,12 +13,13 @@ export const MAPS_EMBED_URL = "https://www.google.com/maps?q=-7.0642941%2C110.41
 export const ADDRESS_LINES = ["Jl. Sukun I No.46, Srondol Wetan", "Banyumanik, Semarang 50264"];
 
 // Video latar hero (opsional): MP4 H.264, tanpa suara, loop, idealnya < 5 MB. null = pakai foto.
-// Saat ini: "Point of View of a Car Driving on a Road" oleh Caner Cevirgen (Pexels, lisensi gratis
-// untuk komersial; pembuat meminta kredit, ditampilkan di footer). Dipadatkan jadi loop 12 detik, 720p.
-export const HERO_VIDEO: string | null = "/hero.mp4";
+// Saat ini rangkaian tiga klip Pexels (gratis untuk komersial), loop 14 detik, 900p:
+// 1. Gunung Sumbing, Jawa Tengah (41083596) dan 2. jalan desa dataran tinggi Jawa Tengah (41083586), Rizky Oktavian.
+// 3. Jalan pedesaan Indonesia dari dalam mobil (4832679), Tom Fisk; provinsinya tidak disebut pembuatnya.
+export const HERO_VIDEO: string | null = "/hero-jateng.mp4";
 // Bingkai pertama video: dasar tampilan sebelum video siap, dan cadangan bila video gagal/dimatikan.
-export const HERO_POSTER = "/hero-poster.jpg";
-export const HERO_VIDEO_CREDIT: { text: string; href: string } | null = { text: "Video latar: Caner Cevirgen / Pexels", href: "https://www.pexels.com/video/point-of-view-of-a-car-driving-on-a-road-11367262/" };
+export const HERO_POSTER = "/hero-jateng.jpg";
+export const HERO_VIDEO_CREDIT: { text: string; href: string } | null = { text: "Video: Rizky Oktavian, Tom Fisk / Pexels", href: "https://www.pexels.com/video/serene-aerial-view-of-mount-sumbing-landscape-41083596/" };
 
 // Harus sama dengan biaya pengemudi di backend (backend/main.go).
 export const DRIVER_FEE_PER_DAY = 250000;

@@ -3,9 +3,13 @@ node_modules/
 out/
 *.tsbuildinfo
 next-env.d.ts
-.env
-.env.local
+.env*
+!.env.example
 .DS_Store
 .claude/
-backend/data/
-backend/*.exe
+
+# Data lokal pengembangan
+.data/
+
+# Sisa backend Go lama di komputer ini (kodenya ada di riwayat git)
+backend/

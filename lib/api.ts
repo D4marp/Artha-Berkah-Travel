@@ -1,18 +1,10 @@
-import { PROD_API_URL } from "@/lib/site";
-
 export type SessionUser = { username: string; name: string; role: string };
 
-const TOKEN_KEY = "presisi_token";
-const USER_KEY = "presisi_user";
+const TOKEN_KEY = "artha_token";
+const USER_KEY = "artha_user";
 
-// Produksi: api.presisirencar.com (bisa ditimpa NEXT_PUBLIC_API_URL).
-// Pengembangan: mengikuti host halaman, jadi 127.0.0.1 dan localhost sama-sama bekerja.
-export function apiBase() {
-  if (process.env.NEXT_PUBLIC_API_URL) return process.env.NEXT_PUBLIC_API_URL;
-  if (process.env.NODE_ENV === "production") return PROD_API_URL;
-  if (typeof window !== "undefined") return `http://${window.location.hostname}:8080/api`;
-  return "http://127.0.0.1:8080/api";
-}
+// API berada di situs yang sama (app/api).
+export const API = "/api";
 
 export function getSession(): { token: string; user: SessionUser } | null {
   try {
@@ -40,7 +32,7 @@ export class UnauthorizedError extends Error {}
 
 export async function authedFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
   const session = getSession();
-  const res = await fetch(`${apiBase()}${path}`, {
+  const res = await fetch(`${API}${path}`, {
     ...init,
     headers: { "Content-Type": "application/json", ...(session ? { Authorization: `Bearer ${session.token}` } : {}), ...init.headers },
   });
