@@ -2,44 +2,80 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Check, Fuel, Gauge, ShieldCheck, Users } from "lucide-react";
+import { ArrowLeft, Check } from "lucide-react";
+import { useState } from "react";
+import { ModeSwitch } from "@/components/fleet-browser";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { rupiah } from "@/data/cars";
+import { StatePage } from "@/components/state-page";
+import { PHONE_DISPLAY, PHONE_HREF } from "@/data/business";
 import { useCars } from "@/lib/cars-api";
 import { carImage } from "@/lib/images";
-import { waLink } from "@/lib/rental";
+import { dailyPrice, rp, waLink, type Mode } from "@/lib/rental";
 
 export function CarDetail({ slug }: { slug: string }) {
   const { cars, live } = useCars();
+  const [mode, setMode] = useState<Mode>("Lepas Kunci");
   const car = cars.find((item) => item.slug === slug);
 
   if (!car) {
     return (
       <>
         <SiteHeader />
-        <main className="state-page">
-          <div className="container">
-            <div className="eyebrow"><span /> {live ? "Tidak ditemukan" : "Memuat"}</div>
-            <h1>{live ? "Kendaraan tidak ditemukan." : "Memuat data kendaraan..."}</h1>
-            {live && (
-              <>
-                <p>Unit ini mungkin sudah tidak tersedia di katalog kami.</p>
-                <div className="state-actions"><Link className="btn btn-navy btn-lg" href="/armada">Lihat semua armada</Link></div>
-              </>
-            )}
-          </div>
-        </main>
+        <StatePage title={live ? "Mobil tidak ditemukan" : "Memuat data mobil"} text={live ? "Unit ini sudah tidak ada di daftar kami." : undefined}>
+          <Link className="btn btn-lg btn-primary" href="/armada">Lihat semua armada</Link>
+        </StatePage>
         <SiteFooter />
       </>
     );
   }
 
-  return <><SiteHeader /><main className="car-detail-page"><div className="container">
-    <Link href="/armada" className="back-link"><ArrowLeft size={16}/> Kembali ke armada</Link>
-    <div className="detail-grid"><div className="detail-photo"><Image {...carImage(car.image)} alt={car.name} fill priority sizes="60vw"/><span>{car.category}</span></div>
-      <aside className="detail-card"><div className={`availability ${car.available ? "ready" : "booked"}`}><i/>{car.available ? "Tersedia untuk dipesan" : "Sedang terjadwal"}</div><h1>{car.name}</h1><p>{car.rentalType} · Nyaman, bersih, dan siap mendampingi perjalanan Anda dari Semarang.</p><div className="detail-price"><small>Mulai dari</small><strong>Rp{rupiah(car.price)} <span>/ hari</span></strong></div><div className="detail-specs"><div><Users/><span>Kapasitas<strong>{car.seats} kursi</strong></span></div><div><Gauge/><span>Transmisi<strong>{car.transmission}</strong></span></div><div><Fuel/><span>Bahan bakar<strong>{car.fuel}</strong></span></div></div><a className="btn btn-gold btn-lg detail-book" href={waLink(`Halo NaKay Trans, saya ingin sewa ${car.name}. Mohon info ketersediaan dan total biayanya.`)} target="_blank" rel="noreferrer">Pesan via WhatsApp <ArrowRight size={17}/></a><a className="detail-call" href="tel:+6281362218168">Konsultasi: 0813-6221-8168</a></aside>
-    </div>
-    <div className="detail-lower"><section><div className="eyebrow"><span/>Fasilitas kendaraan</div><h2>Semua yang dibutuhkan untuk perjalanan nyaman.</h2><div className="feature-grid">{car.features.map((feature) => <div key={feature}><Check/>{feature}</div>)}</div></section><aside><ShieldCheck/><div><strong>Jaminan NaKay Trans</strong><p>Unit diperiksa, dibersihkan, dan disanitasi sebelum serah terima.</p></div></aside></div>
-  </div></main><SiteFooter /></>;
+  const driverIncluded = car.rentalType === "Dengan Sopir";
+  const service = driverIncluded ? "Dengan Driver" : mode;
+  const specs = [["Kategori", car.category], ["Kapasitas", `${car.seats} kursi`], ["Transmisi", car.transmission], ["Bahan bakar", car.fuel]];
+
+  return (
+    <>
+      <SiteHeader />
+      <main className="wrap pt-6 pb-20">
+        <Link href="/armada" className="link py-2"><ArrowLeft className="size-4" aria-hidden /> Semua armada</Link>
+        <div className="mt-4 grid gap-8 lg:grid-cols-[1.6fr_1fr] lg:gap-12">
+          <div>
+            <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-slate-100">
+              <Image {...carImage(car.image)} alt={car.name} fill preload sizes="(max-width: 1024px) 100vw, 60vw" className="object-cover" />
+            </div>
+            <p className="mt-3 text-sm text-slate-500">Foto ilustrasi. Warna dan tahun unit dikonfirmasi saat memesan.</p>
+          </div>
+
+          <aside className="self-start lg:sticky lg:top-24">
+            <span className={`status ${car.available ? "green" : "gray"}`}><i />{car.available ? "Tersedia" : "Sedang terjadwal"}</span>
+            <h1 className="mt-3 text-4xl font-bold tracking-[-0.03em]">{car.name}</h1>
+            <p className="mt-5 text-3xl font-bold tracking-[-0.02em] text-slate-900 tabular-nums">{rp(dailyPrice(car, service))} <span className="text-base font-normal tracking-normal text-slate-500">per hari</span></p>
+            <div className="mt-5">{driverIncluded ? <p className="text-slate-600">Harga sudah termasuk driver.</p> : <ModeSwitch value={mode} onChange={setMode} />}</div>
+            <a className="btn btn-lg btn-primary mt-6 w-full" href={waLink(car.available ? `saya ingin sewa ${car.name} (${service}). Mohon info ketersediaan dan total biayanya.` : `kapan ${car.name} bisa dijadwalkan? Mohon info tanggal yang tersedia.`)} target="_blank" rel="noreferrer">{car.available ? "Pesan via WhatsApp" : "Tanya jadwal via WhatsApp"}</a>
+            <a className="btn btn-lg btn-outline mt-3 w-full tabular-nums" href={PHONE_HREF}>Telepon {PHONE_DISPLAY}</a>
+            <p className="mt-4 text-sm text-slate-500">Belum termasuk BBM, tol, dan parkir.</p>
+          </aside>
+        </div>
+
+        <div className="mt-14 grid gap-12 lg:grid-cols-2 lg:gap-16">
+          <section>
+            <h2 className="text-2xl font-bold tracking-[-0.02em]">Spesifikasi</h2>
+            <dl className="mt-5 divide-y divide-slate-200 border-y border-slate-200">
+              {specs.map(([k, v]) => <div key={k} className="flex justify-between gap-4 py-3.5"><dt className="text-slate-600">{k}</dt><dd className="font-semibold text-slate-900">{v}</dd></div>)}
+            </dl>
+          </section>
+          {car.features.length > 0 && (
+            <section>
+              <h2 className="text-2xl font-bold tracking-[-0.02em]">Fasilitas</h2>
+              <ul className="mt-5 grid gap-x-6 gap-y-4 sm:grid-cols-2">
+                {car.features.map((f) => <li key={f} className="flex items-center gap-3 text-slate-800"><Check className="size-5 shrink-0 text-brand-600" aria-hidden />{f}</li>)}
+              </ul>
+            </section>
+          )}
+        </div>
+      </main>
+      <SiteFooter />
+    </>
+  );
 }

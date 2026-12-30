@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Phone, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
+import { PHONE_DISPLAY, PHONE_HREF } from "@/data/business";
 import { waLink } from "@/lib/rental";
 import { Logo } from "./logo";
 
@@ -15,8 +16,7 @@ const links = [
   ["/kontak", "Kontak"],
 ];
 
-// `transparent` is kept so existing callers still compile; the navbar is always white.
-export function SiteHeader(_props: { transparent?: boolean }) {
+export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
@@ -28,27 +28,37 @@ export function SiteHeader(_props: { transparent?: boolean }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const order = waLink("saya ingin sewa mobil. Mohon info unit yang tersedia.");
 
   return (
-    <header className={`site-header solid${scrolled ? " scrolled" : ""}`}>
-      <div className="container site-header-inner">
-        <Logo variant="wordmark" priority />
-        <nav className="site-desktop-nav">
+    <header className={`sticky top-0 z-40 border-b bg-white transition-colors ${scrolled || open ? "border-slate-200" : "border-transparent"}`}>
+      <div className="wrap flex h-[72px] items-center justify-between gap-6">
+        <Logo />
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Utama">
           {links.map(([href, label]) => (
-            <Link href={href} key={href} className={isActive(href) ? "active" : ""}>{label}</Link>
+            <Link href={href} key={href} aria-current={isActive(href) ? "page" : undefined} className="rounded-lg px-3.5 py-2 text-[15px] font-medium text-slate-600 transition-colors hover:text-slate-900 aria-[current=page]:bg-brand-50 aria-[current=page]:text-brand-700">{label}</Link>
           ))}
         </nav>
-        <div className="site-header-actions">
-          <a href="tel:+6281362218168" className="site-phone"><Phone size={15} /> 0813-6221-8168</a>
-          <a className="btn btn-gold" href={waLink("Halo NaKay Trans, saya ingin sewa mobil.")} target="_blank" rel="noreferrer">Pesan via WhatsApp</a>
+        <div className="hidden items-center gap-5 lg:flex">
+          <a href={PHONE_HREF} className="hidden text-[15px] font-medium text-slate-700 tabular-nums hover:text-slate-900 xl:block">{PHONE_DISPLAY}</a>
+          <a className="btn btn-primary" href={order} target="_blank" rel="noreferrer">Pesan via WhatsApp</a>
         </div>
-        <button className="site-menu" onClick={() => setOpen(!open)} aria-label="Buka navigasi" aria-expanded={open}>{open ? <X /> : <Menu />}</button>
+        <button className="-mr-2 grid size-11 place-items-center rounded-lg text-slate-900 lg:hidden" onClick={() => setOpen(!open)} aria-label={open ? "Tutup navigasi" : "Buka navigasi"} aria-expanded={open}>{open ? <X /> : <Menu />}</button>
       </div>
       {open && (
-        <nav className="site-mobile-nav">
-          {links.map(([href, label]) => <Link href={href} onClick={() => setOpen(false)} key={href}>{label}</Link>)}
-          <a className="btn btn-gold" href={waLink("Halo NaKay Trans, saya ingin sewa mobil.")} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>Pesan via WhatsApp</a>
+        <nav className="absolute inset-x-0 top-full border-b border-slate-200 bg-white shadow-lg lg:hidden" aria-label="Utama">
+          <div className="wrap pt-2 pb-5">
+            {links.map(([href, label]) => <Link href={href} onClick={() => setOpen(false)} key={href} aria-current={isActive(href) ? "page" : undefined} className="block border-b border-slate-100 py-3.5 text-base font-medium text-slate-800 aria-[current=page]:text-brand-700">{label}</Link>)}
+            <a className="btn btn-primary btn-lg mt-5 w-full" href={order} target="_blank" rel="noreferrer">Pesan via WhatsApp</a>
+          </div>
         </nav>
       )}
     </header>

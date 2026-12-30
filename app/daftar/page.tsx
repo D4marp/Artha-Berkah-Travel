@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { FormEvent, Suspense, useState } from "react";
-import { ArrowRight, CheckCircle2, Eye, EyeOff, KeyRound, Lock, UserRound, BadgeCheck } from "lucide-react";
-import { Logo } from "@/components/logo";
+import { AuthShell, PasswordToggle } from "@/components/auth-shell";
+import { BRAND_NAME } from "@/data/business";
 import { apiBase } from "@/lib/api";
 
 export default function DaftarPage() {
@@ -53,47 +53,24 @@ function Form() {
 
   if (done) {
     return (
-      <main className="login-page">
-        <section className="login-form-wrap" style={{ gridColumn: "1 / -1" }}>
-          <div className="login-card" role="status">
-            <Logo />
-            <CheckCircle2 size={44} className="text-emerald-600" aria-hidden />
-            <h2>Akun berhasil dibuat</h2>
-            <p>
-              Akun <strong>{done.username}</strong> dengan peran <strong>{done.role === "admin" ? "Administrator" : "Staf"}</strong> siap dipakai. Kode undangan Anda sudah hangus dan tidak bisa dipakai lagi.
-            </p>
-            <Link className="btn btn-navy btn-lg" href="/login">Masuk sekarang <ArrowRight size={17} /></Link>
-          </div>
-        </section>
-      </main>
+      <AuthShell title="Akun berhasil dibuat" text={<>Akun <strong>{done.username}</strong> ({done.role === "admin" ? "Administrator" : "Staf"}) siap dipakai. Kode undangannya sudah tidak berlaku.</>}>
+        <Link className="btn btn-lg btn-primary" href="/login">Masuk sekarang</Link>
+      </AuthShell>
     );
   }
 
   return (
-    <main className="login-page">
-      <section className="login-side">
-        <div className="login-side-inner">
-          <div className="eyebrow light"><span /> Undangan khusus</div>
-          <h1>Bergabung sebagai pengelola armada.</h1>
-          <p>Halaman ini hanya untuk orang yang menerima kode undangan dari administrator NaKay Trans.</p>
-        </div>
-      </section>
-      <section className="login-form-wrap">
-        <form className="login-card" onSubmit={submit}>
-          <Logo />
-          <h2>Buat akun</h2>
-          <p>Masukkan kode undangan yang Anda terima. Kode berlaku sekali dan kedaluwarsa dalam 24 jam.</p>
-          <label>Kode undangan<span className="login-input"><KeyRound size={17} /><input value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} placeholder="XXXX-XXXX-XXXX-XXXX" autoComplete="off" spellCheck={false} required style={{ fontFamily: "ui-monospace, Menlo, monospace", letterSpacing: ".06em" }} /></span></label>
-          <label>Nama lengkap<span className="login-input"><BadgeCheck size={17} /><input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" required maxLength={60} /></span></label>
-          <label>Username<span className="login-input"><UserRound size={17} /><input value={username} onChange={(e) => setUsername(e.target.value)} autoComplete="username" required minLength={3} maxLength={40} placeholder="huruf kecil, angka, titik, strip" /></span></label>
-          <label>Password<span className="login-input"><Lock size={17} /><input type={show ? "text" : "password"} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" required minLength={12} /><button type="button" onClick={() => setShow(!show)} aria-label={show ? "Sembunyikan password" : "Tampilkan password"}>{show ? <EyeOff size={17} /> : <Eye size={17} />}</button></span></label>
-          <label>Ulangi password<span className="login-input"><Lock size={17} /><input type={show ? "text" : "password"} value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="new-password" required minLength={12} /></span></label>
-          <p style={{ margin: "-4px 0 0", fontSize: 12 }}>Minimal 12 karakter. Hindari nama brand, kata umum (admin, password), atau urutan angka.</p>
-          {error && <div className="form-error" role="alert">{error}</div>}
-          <button className="btn btn-navy btn-lg" disabled={busy}>{busy ? "Membuat akun..." : "Buat akun"} <ArrowRight size={17} /></button>
-          <Link href="/login" className="login-back">Sudah punya akun? Masuk</Link>
-        </form>
-      </section>
-    </main>
+    <AuthShell title="Buat akun staf" text={`Khusus penerima undangan dari administrator ${BRAND_NAME}. Kode berlaku sekali, selama 24 jam.`}>
+      <form className="grid gap-5" onSubmit={submit}>
+        <label><span className="label">Kode undangan</span><input className="field font-mono tracking-wider" value={code} onChange={(e) => setCode(e.target.value.toUpperCase())} placeholder="XXXX-XXXX-XXXX-XXXX" autoComplete="off" spellCheck={false} required /></label>
+        <label><span className="label">Nama lengkap</span><input className="field" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" required maxLength={60} /></label>
+        <label><span className="label">Username</span><input className="field" value={username} onChange={(e) => setUsername(e.target.value)} autoComplete="username" autoCapitalize="none" required minLength={3} maxLength={40} placeholder="Huruf kecil, angka, titik, strip" /></label>
+        <label><span className="label">Password</span><PasswordToggle show={show} onToggle={() => setShow(!show)}><input className="field pr-16" type={show ? "text" : "password"} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" required minLength={12} aria-describedby="aturan" /></PasswordToggle><span id="aturan" className="mt-1.5 block text-sm text-slate-500">Minimal 12 karakter, tanpa nama usaha, kata umum, atau urutan angka.</span></label>
+        <label><span className="label">Ulangi password</span><input className="field" type={show ? "text" : "password"} value={confirm} onChange={(e) => setConfirm(e.target.value)} autoComplete="new-password" required minLength={12} /></label>
+        {error && <p className="form-error" role="alert">{error}</p>}
+        <button className="btn btn-lg btn-primary" disabled={busy}>{busy ? "Membuat akun..." : "Buat akun"}</button>
+      </form>
+      <Link href="/login" className="link mt-8 text-sm">Sudah punya akun? Masuk</Link>
+    </AuthShell>
   );
 }

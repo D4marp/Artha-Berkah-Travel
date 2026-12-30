@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Eye, EyeOff, Lock, UserRound } from "lucide-react";
-import { Logo } from "@/components/logo";
+import { AuthShell, PasswordToggle } from "@/components/auth-shell";
 import { apiBase, getSession, saveSession } from "@/lib/api";
 
 const showDemo = process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_SHOW_DEMO === "1";
@@ -36,41 +35,31 @@ export default function LoginPage() {
       saveSession(data.token, data.user);
       router.replace("/dashboard");
     } catch (err) {
-      setError(err instanceof TypeError ? "Server tidak dapat dihubungi. Pastikan backend berjalan di port 8080." : err instanceof Error ? err.message : "Login gagal");
+      setError(err instanceof TypeError ? "Server tidak dapat dihubungi. Coba lagi sebentar lagi." : err instanceof Error ? err.message : "Login gagal");
     } finally {
       setLoading(false);
     }
   }
 
   return (
-    <main className="login-page">
-      <section className="login-side">
-        <div className="login-side-inner">
-          <div className="eyebrow light"><span /> Panel operasional</div>
-          <h1>Kelola armada mobil dalam satu tempat.</h1>
-          <p>Tambah mobil, ubah harga, unggah foto, dan atur ketersediaan unit. Perubahan langsung tampil di website.</p>
+    <AuthShell title="Masuk staf" text="Gunakan akun yang diberikan administrator.">
+      <form className="grid gap-5" onSubmit={submit}>
+        <label><span className="label">Username</span><input className="field" value={username} onChange={(e) => setUsername(e.target.value)} autoComplete="username" autoCapitalize="none" required autoFocus /></label>
+        <label><span className="label">Password</span><PasswordToggle show={show} onToggle={() => setShow(!show)}><input className="field pr-16" type={show ? "text" : "password"} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" required /></PasswordToggle></label>
+        {error && <p className="form-error" role="alert">{error}</p>}
+        <button className="btn btn-lg btn-primary" disabled={loading}>{loading ? "Memeriksa..." : "Masuk"}</button>
+      </form>
+      {showDemo && (
+        <div className="mt-8 rounded-lg bg-slate-50 p-4 text-sm">
+          <p className="font-semibold text-slate-900">Akun demo (hanya tampil saat pengembangan)</p>
+          {demoAccounts.map((a) => (
+            <button type="button" key={a.username} className="mt-2 flex w-full justify-between gap-3 rounded-md border border-slate-200 bg-white px-3 py-2.5 text-left hover:border-slate-400" onClick={() => { setUsername(a.username); setPassword(a.password); }}>
+              <span>{a.role}</span><span className="font-semibold text-brand-700">Isi otomatis</span>
+            </button>
+          ))}
         </div>
-      </section>
-      <section className="login-form-wrap">
-        <form className="login-card" onSubmit={submit}>
-          <Logo />
-          <h2>Masuk ke dashboard</h2>
-          <p>Gunakan akun yang diberikan oleh administrator.</p>
-          <label>Username<span className="login-input"><UserRound size={17} /><input value={username} onChange={(e) => setUsername(e.target.value)} autoComplete="username" required autoFocus /></span></label>
-          <label>Password<span className="login-input"><Lock size={17} /><input type={show ? "text" : "password"} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" required /><button type="button" onClick={() => setShow(!show)} aria-label={show ? "Sembunyikan password" : "Tampilkan password"}>{show ? <EyeOff size={17} /> : <Eye size={17} />}</button></span></label>
-          {error && <div className="form-error" role="alert">{error}</div>}
-          <button className="btn btn-navy btn-lg" disabled={loading}>{loading ? "Memeriksa..." : "Masuk"} <ArrowRight size={17} /></button>
-          {showDemo && <div className="demo-box">
-            <strong>Akun demo prototype</strong>
-            {demoAccounts.map((a) => (
-              <button type="button" key={a.username} onClick={() => { setUsername(a.username); setPassword(a.password); }}>
-                <span>{a.role}</span><code>{a.username} / {a.password}</code>
-              </button>
-            ))}
-          </div>}
-          <Link href="/" className="login-back">← Kembali ke website</Link>
-        </form>
-      </section>
-    </main>
+      )}
+      <Link href="/" className="link mt-8 text-sm">Kembali ke website</Link>
+    </AuthShell>
   );
 }

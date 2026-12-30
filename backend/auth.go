@@ -86,7 +86,7 @@ func newRootUser(username, name, role, password string) User {
 // Akun demo: hanya dipakai di mode development.
 func demoUsers() []User {
 	return []User{
-		newRootUser("admin", "Steven Presisi", "admin", "Presisi#2026"),
+		newRootUser("admin", "Steven", "admin", "Presisi#2026"),
 		newRootUser("staff", "Dewi Operasional", "staff", "Staff#2026"),
 	}
 }

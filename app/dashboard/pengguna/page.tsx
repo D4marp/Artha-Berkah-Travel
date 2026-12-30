@@ -100,18 +100,18 @@ function Manager({ user, flash, onUnauthorized }: FrameContext) {
 
   return (
     <>
-      <section className="panel" style={{ padding: 24, marginBottom: 20 }}>
-        <div className="panel-heading" style={{ padding: 0, marginBottom: 14 }}>
-          <div><h2>Undang pengguna baru</h2><p>Buat kode sekali pakai, lalu kirim tautannya lewat jalur pribadi (WhatsApp pribadi, bukan grup). Kode berlaku 24 jam.</p></div>
+      <section className="panel mb-5 p-5 md:p-6">
+        <div className="mb-4">
+          <div><h2 className="text-base font-bold">Undang pengguna baru</h2><p className="mt-1 max-w-2xl text-sm text-slate-600">Buat kode sekali pakai, lalu kirim tautannya lewat jalur pribadi (WhatsApp pribadi, bukan grup). Kode berlaku 24 jam.</p></div>
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <label className="flex items-center gap-2 text-sm font-semibold text-slate-700">Peran
-            <select value={role} onChange={(e) => setRole(e.target.value as "staff" | "admin")} className="h-11 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900">
+            <select value={role} onChange={(e) => setRole(e.target.value as "staff" | "admin")} className="field w-auto">
               <option value="staff">Staf (aktif/nonaktifkan unit)</option>
               <option value="admin">Administrator (akses penuh)</option>
             </select>
           </label>
-          <button className="btn btn-navy" onClick={createInvite} disabled={busy}><UserPlus size={17} /> {busy ? "Membuat..." : "Buat kode undangan"}</button>
+          <button className="btn btn-primary" onClick={createInvite} disabled={busy}><UserPlus size={17} /> {busy ? "Membuat..." : "Buat kode undangan"}</button>
         </div>
 
         {fresh && (
@@ -119,8 +119,8 @@ function Manager({ user, flash, onUnauthorized }: FrameContext) {
             <p className="text-sm font-bold text-amber-900">Kode hanya tampil sekali ini. Salin sekarang.</p>
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <code className="rounded-lg bg-white px-4 py-3 text-lg font-bold tracking-widest text-slate-900 ring-1 ring-amber-200" style={{ fontFamily: "ui-monospace, Menlo, monospace" }}>{fresh.code}</code>
-              <button className="btn btn-white" onClick={() => copy(fresh.code, "code")}>{copied === "code" ? <Check size={16} /> : <Copy size={16} />} Salin kode</button>
-              <button className="btn btn-navy" onClick={() => copy(link, "link")}>{copied === "link" ? <Check size={16} /> : <Copy size={16} />} Salin tautan undangan</button>
+              <button className="btn btn-outline" onClick={() => copy(fresh.code, "code")}>{copied === "code" ? <Check size={16} /> : <Copy size={16} />} Salin kode</button>
+              <button className="btn btn-primary" onClick={() => copy(link, "link")}>{copied === "link" ? <Check size={16} /> : <Copy size={16} />} Salin tautan undangan</button>
             </div>
             <p className="mt-3 break-all text-xs text-slate-600">{link}</p>
             <p className="mt-1 text-xs text-slate-600">Peran: <strong>{roleLabel(fresh.role)}</strong> · kedaluwarsa {fmt(fresh.expires_at)} · sekali pakai</p>
@@ -129,11 +129,11 @@ function Manager({ user, flash, onUnauthorized }: FrameContext) {
       </section>
 
       {invites.length > 0 && (
-        <section className="panel booking-table" style={{ marginBottom: 20 }}>
+        <section className="panel mb-5">
           <div className="panel-heading"><div><h2>Undangan aktif</h2><p>Belum dipakai dan belum kedaluwarsa</p></div></div>
           <div className="table-scroll">
             <table>
-              <thead><tr><th>PERAN</th><th>DIBUAT OLEH</th><th>KEDALUWARSA</th><th /></tr></thead>
+              <thead><tr><th>Peran</th><th>Dibuat oleh</th><th>Kedaluwarsa</th><th /></tr></thead>
               <tbody>
                 {invites.map((inv) => (
                   <tr key={inv.id}>
@@ -149,11 +149,11 @@ function Manager({ user, flash, onUnauthorized }: FrameContext) {
         </section>
       )}
 
-      <section className="panel booking-table">
+      <section className="panel">
         <div className="panel-heading"><div><h2>Akun terdaftar</h2><p>{error || `${users?.length ?? 0} akun`}</p></div></div>
         <div className="table-scroll">
           <table>
-            <thead><tr><th>NAMA</th><th>USERNAME</th><th>PERAN</th><th>DIBUAT</th><th /></tr></thead>
+            <thead><tr><th>Nama</th><th>Username</th><th>Peran</th><th>Dibuat</th><th /></tr></thead>
             <tbody>
               {(users ?? []).map((acc) => (
                 <tr key={acc.username}>

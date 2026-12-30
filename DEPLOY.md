@@ -1,4 +1,4 @@
-# Deploy produksi — NaKay Trans
+# Deploy produksi — Artha Berkah Travel
 
 Dua bagian: **frontend Next.js** dan **backend Go**. Backend wajib diberi variabel environment aman; tanpa itu ia menolak start (disengaja).
 

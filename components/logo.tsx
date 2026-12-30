@@ -1,22 +1,16 @@
 import Link from "next/link";
-import Image from "next/image";
-import { BRAND_NAME, BRAND_TAGLINE } from "@/data/business";
+import { BRAND_NAME } from "@/data/business";
 
-// "full": logo lengkap dengan armada dan ikon kota (untuk ukuran besar).
-// "wordmark": hanya tulisan nama (terbaca di navbar/sidebar yang rendah).
-export function Logo({ variant = "full", inverse = false, priority = false }: { variant?: "full" | "wordmark"; inverse?: boolean; priority?: boolean }) {
-  const wordmark = variant === "wordmark";
+// Lambang: huruf A yang dibentuk dari jalan dengan marka kuning. Sama dengan app/icon.svg.
+export function Logo({ inverse = false }: { inverse?: boolean }) {
   return (
-    <Link href="/" className={`logo-lockup${inverse ? " inverse" : ""}`} aria-label={`${BRAND_NAME} — Beranda`}>
-      <Image
-        src={wordmark ? "/logo-nakay-wordmark.webp" : "/logo-nakay.webp"}
-        alt={`${BRAND_NAME}, ${BRAND_TAGLINE}, Semarang`}
-        width={wordmark ? 1200 : 1200}
-        height={wordmark ? 254 : 801}
-        sizes={wordmark ? "(max-width: 768px) 170px, 230px" : "(max-width: 768px) 160px, 260px"}
-        className={`logo-image ${wordmark ? "wordmark" : "full"}`}
-        priority={priority}
-      />
+    <Link href="/" className="inline-flex shrink-0 items-center gap-2.5" aria-label={`${BRAND_NAME}, ke beranda`}>
+      <svg viewBox="0 0 40 40" className="size-9 shrink-0" aria-hidden>
+        <rect width="40" height="40" rx="9" className={inverse ? "fill-white" : "fill-brand-700"} />
+        <path d="M16.2 8h7.6L33 32h-8.2l-1.5-4.6h-6.6L15.2 32H7z" className={inverse ? "fill-brand-800" : "fill-white"} />
+        <path d="M19.1 12h1.8l.5 4h-2.8zM18.3 19h3.4l.7 5h-4.8z" className="fill-sun" />
+      </svg>
+      <span className={`text-[17px] font-bold tracking-[-0.02em] whitespace-nowrap ${inverse ? "text-white" : "text-slate-900"}`}>{BRAND_NAME}</span>
     </Link>
   );
 }

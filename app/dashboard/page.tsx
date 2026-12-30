@@ -30,7 +30,7 @@ const toForm = (c: Car): Form => ({ slug: c.slug, name: c.name, category: c.cate
 
 const slugify = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
-const input = "h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none focus:border-slate-900 focus:ring-2 focus:ring-slate-900/10";
+const input = "field";
 
 export default function ArmadaAdmin() {
   return (
@@ -94,18 +94,18 @@ function Manager({ user, flash, onUnauthorized }: FrameContext) {
 
   return (
     <>
-      <div className="dash-toolbar">
-        <div><span className={`live-dot ${error ? "offline" : ""}`} /> {error || `${cars?.length ?? 0} mobil terdaftar`}</div>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <p className={error ? "form-error" : "text-sm text-slate-600"}>{error || `${cars?.length ?? 0} mobil, ${cars?.filter((c) => c.available).length ?? 0} tersedia`}</p>
         <div className="flex flex-wrap items-center gap-2">
           <label className="flex h-11 items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 text-slate-500"><Search size={16} /><input className="w-44 bg-transparent text-sm text-slate-900 outline-none" placeholder="Cari mobil..." value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Cari mobil" /></label>
-          {isAdmin && <button className="btn btn-navy" onClick={() => setEditing({ mode: "create", form: emptyForm })}><Plus size={17} /> Tambah mobil</button>}
+          {isAdmin && <button className="btn btn-primary" onClick={() => setEditing({ mode: "create", form: emptyForm })}><Plus size={17} /> Tambah mobil</button>}
         </div>
       </div>
 
-      <section className="panel booking-table">
+      <section className="panel">
         <div className="table-scroll">
           <table>
-            <thead><tr><th>MOBIL</th><th>KATEGORI</th><th>HARGA / HARI</th><th>KURSI</th><th>LAYANAN</th><th>STATUS</th><th /></tr></thead>
+            <thead><tr><th>Mobil</th><th>Kategori</th><th>Harga / hari</th><th>Kursi</th><th>Layanan</th><th>Status</th><th /></tr></thead>
             <tbody>
               {visible.map((car) => {
                 const img = carImage(car.image);
@@ -233,36 +233,36 @@ function CarModal({ mode, initial, onClose, onSaved, onUnauthorized }: { mode: "
   const preview = f.image ? carImage(f.image) : null;
 
   return (
-    <div className="fixed inset-0 z-[90] flex items-start justify-center overflow-y-auto bg-slate-900/50 p-4 md:p-8" role="dialog" aria-modal="true" aria-label={mode === "create" ? "Tambah mobil" : "Ubah mobil"}>
-      <form onSubmit={submit} className="w-full max-w-2xl rounded-2xl bg-white p-5 shadow-xl md:p-7">
+    <div className="fixed inset-0 z-[90] flex items-start justify-center overflow-y-auto bg-slate-950/50 p-4 md:p-8" role="dialog" aria-modal="true" aria-label={mode === "create" ? "Tambah mobil" : "Ubah mobil"}>
+      <form onSubmit={submit} className="w-full max-w-2xl rounded-xl bg-white p-5 shadow-xl md:p-7">
         <div className="mb-5 flex items-center justify-between">
-          <h2 className="text-xl font-extrabold text-slate-900">{mode === "create" ? "Tambah mobil" : `Ubah ${f.name || "mobil"}`}</h2>
+          <h2 className="text-xl font-bold text-slate-900">{mode === "create" ? "Tambah mobil" : `Ubah ${f.name || "mobil"}`}</h2>
           <button type="button" onClick={onClose} aria-label="Tutup" className="grid size-9 place-items-center rounded-lg hover:bg-slate-100"><X size={18} /></button>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <label className="block sm:col-span-2"><span className="mb-1 block text-xs font-semibold text-slate-600">Nama mobil</span>
+          <label className="block sm:col-span-2"><span className="label">Nama mobil</span>
             <input className={input} value={f.name} required maxLength={80} onChange={(e) => { set("name", e.target.value); if (!slugTouched) set("slug", slugify(e.target.value)); }} placeholder="mis. Toyota Avanza Veloz" /></label>
-          <label className="block"><span className="mb-1 block text-xs font-semibold text-slate-600">Slug (alamat URL){mode === "edit" && " — tidak bisa diubah"}</span>
+          <label className="block"><span className="label">Slug (alamat URL){mode === "edit" && ", tidak bisa diubah"}</span>
             <input className={`${input} disabled:bg-slate-100`} value={f.slug} required disabled={mode === "edit"} maxLength={60} pattern="[a-z0-9]+(-[a-z0-9]+)*" title="huruf kecil, angka, dan tanda hubung" onChange={(e) => { setSlugTouched(true); set("slug", e.target.value); }} /></label>
-          <label className="block"><span className="mb-1 block text-xs font-semibold text-slate-600">Kategori</span>
+          <label className="block"><span className="label">Kategori</span>
             <input className={input} value={f.category} required maxLength={40} list="kategori" onChange={(e) => set("category", e.target.value)} placeholder="City Car, Family MPV, Minibus..." />
             <datalist id="kategori">{["City Car", "Family MPV", "Business MPV", "Premium SUV", "Minibus", "Mobil Listrik", "Executive"].map((c) => <option key={c} value={c} />)}</datalist></label>
-          <label className="block"><span className="mb-1 block text-xs font-semibold text-slate-600">Harga per hari (Rp)</span>
+          <label className="block"><span className="label">Harga per hari (Rp)</span>
             <input className={input} type="number" min={10000} step={1000} required value={f.price} onChange={(e) => set("price", e.target.value)} /></label>
-          <label className="block"><span className="mb-1 block text-xs font-semibold text-slate-600">Jumlah kursi</span>
+          <label className="block"><span className="label">Jumlah kursi</span>
             <input className={input} type="number" min={1} max={60} required value={f.seats} onChange={(e) => set("seats", e.target.value)} /></label>
-          <label className="block"><span className="mb-1 block text-xs font-semibold text-slate-600">Transmisi</span>
+          <label className="block"><span className="label">Transmisi</span>
             <input className={input} value={f.transmission} required maxLength={30} onChange={(e) => set("transmission", e.target.value)} placeholder="Automatic / Manual" /></label>
-          <label className="block"><span className="mb-1 block text-xs font-semibold text-slate-600">Bahan bakar</span>
+          <label className="block"><span className="label">Bahan bakar</span>
             <input className={input} value={f.fuel} required maxLength={30} onChange={(e) => set("fuel", e.target.value)} placeholder="Bensin / Diesel / Listrik" /></label>
-          <label className="block"><span className="mb-1 block text-xs font-semibold text-slate-600">Jenis layanan</span>
+          <label className="block"><span className="label">Jenis layanan</span>
             <select className={input} value={f.rentalType} onChange={(e) => set("rentalType", e.target.value as Form["rentalType"])}><option>Lepas Kunci</option><option>Dengan Sopir</option></select></label>
-          <label className="block"><span className="mb-1 block text-xs font-semibold text-slate-600">Lencana (opsional)</span>
+          <label className="block"><span className="label">Lencana (opsional)</span>
             <input className={input} value={f.badge} maxLength={30} onChange={(e) => set("badge", e.target.value)} placeholder="mis. Paling diminati" /></label>
 
           <div className="sm:col-span-2">
-            <span className="mb-1 block text-xs font-semibold text-slate-600">Foto mobil</span>
+            <span className="label">Foto mobil</span>
             <div className="flex items-start gap-3">
               <div className="h-24 w-36 shrink-0 overflow-hidden rounded-lg border border-slate-200 bg-slate-100">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -270,23 +270,23 @@ function CarModal({ mode, initial, onClose, onSaved, onUnauthorized }: { mode: "
               </div>
               <div className="min-w-0 flex-1 space-y-2">
                 <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp" className="hidden" onChange={(e) => { const file = e.target.files?.[0]; if (file) uploadPhoto(file); e.target.value = ""; }} />
-                <button type="button" className="btn btn-white" disabled={uploading} onClick={() => fileRef.current?.click()}><Upload size={16} /> {uploading ? "Mengunggah..." : "Unggah foto"}</button>
+                <button type="button" className="btn btn-outline" disabled={uploading} onClick={() => fileRef.current?.click()}><Upload size={16} /> {uploading ? "Mengunggah..." : "Unggah foto"}</button>
                 <input className={input} value={f.image} required onChange={(e) => set("image", e.target.value)} placeholder="atau isi path/URL: /fleet-mpv.jpg atau https://..." />
                 <p className="text-xs text-slate-500">JPG, PNG, atau WebP, maks 4 MB. Disarankan rasio 4:3, sudut samping, latar bersih.</p>
               </div>
             </div>
           </div>
 
-          <label className="block sm:col-span-2"><span className="mb-1 block text-xs font-semibold text-slate-600">Fasilitas (satu per baris, maks 12)</span>
+          <label className="block sm:col-span-2"><span className="label">Fasilitas (satu per baris, maks 12)</span>
             <textarea className={`${input} h-28 py-2`} value={f.features} onChange={(e) => set("features", e.target.value)} placeholder={"AC dingin\nAudio Bluetooth\nBagasi luas"} /></label>
 
-          <label className="flex items-center gap-2 text-sm font-semibold text-slate-800 sm:col-span-2"><input type="checkbox" className="size-4 accent-slate-900" checked={f.available} onChange={(e) => set("available", e.target.checked)} /> Tersedia untuk dipesan</label>
+          <label className="flex items-center gap-2 text-sm font-semibold text-slate-800 sm:col-span-2"><input type="checkbox" className="size-4 accent-brand-700" checked={f.available} onChange={(e) => set("available", e.target.checked)} /> Tersedia untuk dipesan</label>
         </div>
 
         {error && <div className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-sm font-semibold text-red-700" role="alert">{error}</div>}
         <div className="mt-6 flex justify-end gap-2">
-          <button type="button" className="btn btn-white" onClick={onClose}>Batal</button>
-          <button className="btn btn-navy" disabled={busy || uploading}>{busy ? "Menyimpan..." : mode === "create" ? "Tambah mobil" : "Simpan perubahan"}</button>
+          <button type="button" className="btn btn-outline" onClick={onClose}>Batal</button>
+          <button className="btn btn-primary" disabled={busy || uploading}>{busy ? "Menyimpan..." : mode === "create" ? "Tambah mobil" : "Simpan perubahan"}</button>
         </div>
       </form>
     </div>

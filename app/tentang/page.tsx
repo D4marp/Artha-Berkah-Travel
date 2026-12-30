@@ -1,14 +1,51 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check, HeartHandshake, ShieldCheck, Sparkles } from "lucide-react";
-import { PageHero } from "@/components/page-hero";
+import { ContactBand } from "@/components/contact-band";
+import { PageIntro } from "@/components/page-intro";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { BRAND_NAME } from "@/data/business";
+
+const promises = [
+  ["Harga jelas sejak awal", "Total biaya disampaikan lewat WhatsApp sebelum Anda membayar."],
+  ["Mobil sesuai pesanan", "Jenis mobil dan jadwal dikonfirmasi lebih dulu, bukan saat serah terima."],
+  ["Mudah dihubungi", "Telepon dan WhatsApp aktif 24 jam, termasuk saat Anda sudah di jalan."],
+];
 
 export default function TentangPage() {
-  return <><SiteHeader/><PageHero eyebrow="Tentang NaKay Trans" title="Kepercayaan dibangun di setiap kilometer." description="Rental mobil lokal dari Semarang dengan standar layanan yang sederhana: jujur, terawat, dan selalu siap membantu."/>
-    <main className="inner-main about-page"><div className="container">
-      <section className="about-story"><div className="about-photo"><Image src="/hero-presisi.jpg" alt="Armada NaKay Trans" fill sizes="50vw"/><div><strong>30+</strong><span>armada siap jalan</span></div></div><div className="about-copy"><div className="eyebrow"><span/>Cerita kami</div><h2>Rental yang terasa lebih personal.</h2><p>NaKay Trans hadir untuk membuat proses menyewa kendaraan lebih jelas dan menyenangkan. Tidak ada biaya yang disembunyikan, tidak ada proses yang dibuat rumit.</p><p>Berbasis di Banyumanik, kami melayani perjalanan dari Semarang dengan armada yang diperiksa sebelum setiap keberangkatan dan dukungan yang mudah dihubungi.</p><ul><li><Check/>Harga disampaikan sejak awal</li><li><Check/>Kendaraan sesuai pesanan</li><li><Check/>Tim lokal yang responsif</li></ul><Link href="/armada" className="btn btn-navy">Lihat armada <ArrowRight size={16}/></Link></div></section>
-      <section className="values-section"><div className="section-intro"><div><div className="eyebrow"><span/>Nilai kami</div><h2>Aman. Nyaman.<br/>Terpercaya.</h2></div><p>Tiga prinsip yang menjadi ukuran setiap keputusan layanan kami.</p></div><div className="values-grid"><article><ShieldCheck/><span>01</span><h3>Aman</h3><p>Pemeriksaan kendaraan dan dokumen dilakukan rutin sebelum unit berjalan.</p></article><article><Sparkles/><span>02</span><h3>Nyaman</h3><p>Kabin bersih, komunikasi jelas, dan proses booking tanpa kerumitan.</p></article><article><HeartHandshake/><span>03</span><h3>Terpercaya</h3><p>Unit, harga, dan layanan yang diterima sesuai dengan yang dijanjikan.</p></article></div></section>
-    </div></main><SiteFooter/></>;
+  return (
+    <>
+      <SiteHeader />
+      <main>
+        <PageIntro title={`Tentang ${BRAND_NAME}`}>Rental mobil dan travel dari Banyumanik, Semarang.</PageIntro>
+        <section className="section">
+          <div className="wrap grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-center lg:gap-16">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-slate-100">
+              <Image src="/fleet-mpv.jpg" alt="MPV abu-abu di depan lobi" fill preload sizes="(max-width: 1024px) 100vw, 55vw" className="object-cover" />
+            </div>
+            <div>
+              <h2 className="h-section">Menyewa mobil seharusnya sederhana</h2>
+              <p className="mt-5 text-lg leading-relaxed text-slate-600">Anda memberi tahu tujuan dan tanggal, kami menyiapkan mobilnya. Pilihan mobil, harga, dan syarat dibahas langsung dengan tim kami lewat WhatsApp.</p>
+              <Link href="/armada" className="btn btn-lg btn-primary mt-8">Lihat armada</Link>
+            </div>
+          </div>
+        </section>
+        <section className="section bg-slate-50">
+          <div className="wrap grid gap-8 lg:grid-cols-[1fr_1.7fr] lg:gap-16">
+            <h2 className="h-section">Yang bisa Anda harapkan</h2>
+            <dl className="divide-y divide-slate-200 border-y border-slate-200">
+              {promises.map(([title, text]) => (
+                <div key={title} className="grid gap-1 py-6 sm:grid-cols-[1fr_1.4fr] sm:gap-8">
+                  <dt className="text-lg font-semibold text-slate-900">{title}</dt>
+                  <dd className="leading-relaxed text-slate-600">{text}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+        <ContactBand />
+      </main>
+      <SiteFooter />
+    </>
+  );
 }

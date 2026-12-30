@@ -214,7 +214,7 @@ func allowedOrigin(origin string) bool {
 	if origin == "" {
 		return false
 	}
-	list := env("CORS_ORIGIN", "http://localhost:3000,http://127.0.0.1:3000")
+	list := env("CORS_ORIGIN", "http://localhost:3000,http://127.0.0.1:3000,http://localhost:3001,http://127.0.0.1:3001")
 	for _, item := range strings.Split(list, ",") {
 		if strings.TrimSpace(item) == origin {
 			return true
@@ -302,7 +302,7 @@ func main() {
 	server := &http.Server{Addr: env("LISTEN_ADDR", ":"+port), Handler: newAPI(store, newAuth(os.Getenv("AUTH_SECRET"), users, dataDir())).routes(), ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 30 * time.Second, WriteTimeout: 30 * time.Second, IdleTimeout: 60 * time.Second}
 
 	go func() {
-		slog.Info("NaKay Trans API berjalan", "url", "http://localhost:"+port)
+		slog.Info("Artha Berkah Travel API berjalan", "url", "http://localhost:"+port)
 		if err := server.ListenAndServe(); !errors.Is(err, http.ErrServerClosed) {
 			slog.Error("server berhenti", "error", err)
 			os.Exit(1)
