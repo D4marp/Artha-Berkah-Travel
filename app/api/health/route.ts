@@ -8,7 +8,7 @@ export async function GET() {
   if (!store) return json({ status: "error", database: "belum dihubungkan" }, 503);
   try {
     await store.listCars();
-    return json({ status: "ok", database: process.env.SUPABASE_URL ? "supabase" : "lokal" });
+    return json({ status: "ok", database: store.kind });
   } catch (err) {
     console.error(err);
     return json({ status: "error", database: "tidak dapat dihubungi" }, 503);

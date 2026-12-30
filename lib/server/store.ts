@@ -11,6 +11,7 @@ export type Invite = { id: string; code_hash: string; role: "admin" | "staff"; c
 export type RegisterResult = "admin" | "staff" | "invalid" | "taken";
 
 export interface Store {
+  kind: "supabase" | "lokal";
   listCars(): Promise<Car[]>;
   createCar(car: Car): Promise<Car | "taken">;
   updateCar(slug: string, patch: Partial<Car>): Promise<Car | null>;
@@ -37,6 +38,7 @@ function supabaseStore(db: SupabaseClient): Store {
     return data;
   };
   return {
+    kind: "supabase",
     async listCars() {
       return (check(await db.from("cars").select(CAR_COLUMNS).order("id")) ?? []).map((c) => fromApi(c as ApiCar));
     },
@@ -126,6 +128,7 @@ function localStore(): Store {
   const active = (i: Invite) => Date.parse(i.expires_at) > Date.now();
 
   return {
+    kind: "lokal",
     listCars: async () => (await read()).cars,
     createCar: (car) => change((d) => (d.cars.some((c) => c.slug === car.slug) ? "taken" : (d.cars.push(car), car))),
     updateCar: (slug, patch) => change((d) => {
