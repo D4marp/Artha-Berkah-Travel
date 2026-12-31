@@ -17,7 +17,7 @@ export function SiteFooter() {
             <p className="mt-3 max-w-md text-lg">Kirim tanggal dan tujuan Anda. Kami bantu pilihkan mobilnya.</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <a data-cta className="btn btn-lg btn-white max-sm:w-full" href={waLink("saya ingin konsultasi rencana perjalanan.")} target="_blank" rel="noreferrer"><WhatsAppIcon className="size-5 text-[#25d366]" /> Chat WhatsApp</a>
+            <a className="btn btn-lg btn-white max-sm:w-full" href={waLink("saya ingin konsultasi rencana perjalanan.")} target="_blank" rel="noreferrer"><WhatsAppIcon className="size-5 text-[#25d366]" /> Chat WhatsApp</a>
             <a className="btn btn-lg btn-glass tabular-nums max-sm:w-full" href={PHONE_HREF}><PhoneIcon /> {PHONE_DISPLAY}</a>
           </div>
         </div>

@@ -7,6 +7,7 @@ import { PHONE_DISPLAY, PHONE_HREF } from "@/data/business";
 import { waLink } from "@/lib/rental";
 import { CloseIcon, MenuIcon, PhoneIcon, WhatsAppIcon } from "./icons";
 import { Logo } from "./logo";
+import { InstallMenuItem } from "./pwa";
 
 const links = [
   ["/armada", "Armada"],
@@ -49,6 +50,7 @@ export function SiteHeader() {
           <div className="menu-items wrap flex flex-col gap-1 pt-2 pb-28">
             {links.map(([href, label]) => <Link href={href} onClick={() => setOpen(false)} key={href} aria-current={current(href)} className="rounded-2xl px-4 py-3.5 text-xl font-medium text-slate-900 aria-[current=page]:bg-slate-100">{label}</Link>)}
             <a className="mt-4 flex items-center gap-3 rounded-2xl border border-slate-200 px-4 py-4 text-lg font-medium text-slate-900 tabular-nums" href={PHONE_HREF}><PhoneIcon className="size-5 text-brand-700" /> {PHONE_DISPLAY}</a>
+            <InstallMenuItem onDone={() => setOpen(false)} />
           </div>
         </nav>
       )}

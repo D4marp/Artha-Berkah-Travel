@@ -27,7 +27,7 @@
 
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-  body { @apply bg-white text-slate-600 antialiased; }
+  body { @apply bg-white text-slate-600 antialiased; padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
   main, footer { overflow-x: clip; } /* bentuk 3D boleh keluar kotaknya, tetapi tidak melebarkan halaman */
   h1, h2, h3 { @apply font-semibold text-slate-900; text-wrap: balance; }
   p { text-wrap: pretty; }
@@ -117,12 +117,19 @@
 .digit > span { display: grid; transform: translateY(calc(var(--d) * -1em)); }
 .digit > span > span { height: 1em; }
 
+/* Ruang untuk navigasi bawah, termasuk garis beranda iPhone */
+.tab-bar { padding-bottom: env(safe-area-inset-bottom); }
+.tab-space { height: calc(64px + env(safe-area-inset-bottom)); }
+.install-card { bottom: calc(100px + env(safe-area-inset-bottom)); }
+/* Terpasang di layar utama: tanpa tarik-untuk-muat-ulang yang tak sengaja, dan menu tidak bisa terseleksi */
+@media (display-mode: standalone) { html { overscroll-behavior-y: none; } .site-header, .tab-bar { -webkit-touch-callout: none; user-select: none; } }
+
 .site-header { view-transition-name: site-header; }
-.action-bar { view-transition-name: action-bar; }
+.tab-bar { view-transition-name: tab-bar; }
 ::view-transition { pointer-events: none; }
-::view-transition-group(site-header), ::view-transition-group(action-bar) { animation: none; z-index: 100; }
-::view-transition-old(site-header), ::view-transition-old(action-bar) { display: none; }
-::view-transition-new(site-header), ::view-transition-new(action-bar) { animation: none; }
+::view-transition-group(site-header), ::view-transition-group(tab-bar) { animation: none; z-index: 100; }
+::view-transition-old(site-header), ::view-transition-old(tab-bar) { display: none; }
+::view-transition-new(site-header), ::view-transition-new(tab-bar) { animation: none; }
 
 @media (prefers-reduced-motion: no-preference) {
   :root { interpolate-size: allow-keywords; --ease: cubic-bezier(.2, .75, .2, 1); }
@@ -134,6 +141,7 @@
   @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
   .hero-text > p { animation: rise .6s var(--ease) backwards; }
   .hero-text > div { animation: rise .6s .55s var(--ease) backwards; }
+  .install-card { animation: rise .4s var(--ease) backwards; }
   .menu-items > * { animation: rise .4s var(--ease) backwards; }
   .menu-items > :nth-child(2) { animation-delay: .04s; }
   .menu-items > :nth-child(3) { animation-delay: .08s; }

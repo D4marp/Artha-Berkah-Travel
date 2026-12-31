@@ -56,7 +56,7 @@ export function BookingPanel({ car, plan, onChange }: { car: Car; plan: Plan; on
         <p className="text-sm leading-snug text-slate-600">Perkiraan total<br />{mode === "Dengan Driver" ? "termasuk driver" : "tanpa driver"}{place.fee === null && ", belum biaya antar"}</p>
         <p className="text-3xl font-semibold tracking-[-0.04em] whitespace-nowrap text-slate-900 tabular-nums" aria-live="polite"><RollingNumber value={rp(total)} /></p>
       </div>
-      <a data-cta className="btn btn-lg btn-primary mt-4 w-full" href={waLink(message)} target="_blank" rel="noreferrer"><WhatsAppIcon /> {car.available ? "Pesan via WhatsApp" : "Tanya jadwal"}</a>
+      <a className="btn btn-lg btn-primary mt-4 w-full" href={waLink(message)} target="_blank" rel="noreferrer"><WhatsAppIcon /> {car.available ? "Pesan via WhatsApp" : "Tanya jadwal"}</a>
       <p className="mt-3 text-sm text-slate-500">Belum termasuk BBM, tol, dan parkir. Harga akhir dikonfirmasi sebelum Anda membayar.</p>
     </div>
   );

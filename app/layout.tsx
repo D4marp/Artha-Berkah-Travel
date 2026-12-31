@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
 import "./globals.css";
 import { BRAND_NAME, BRAND_TAGLINE, MAPS_URL } from "@/data/business";
+import { RegisterServiceWorker } from "@/components/pwa";
 import { SITE_URL } from "@/lib/site";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
@@ -10,12 +11,13 @@ const siteUrl = SITE_URL;
 const description =
   `${BRAND_NAME}: rental mobil lepas kunci atau dengan driver, antar jemput, dan tour & travel di Semarang.`;
 
-export const viewport: Viewport = { themeColor: "#ffffff" };
+export const viewport: Viewport = { themeColor: "#ffffff", viewportFit: "cover" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: `${BRAND_NAME} | Rental Mobil & Travel Semarang`, template: `%s | ${BRAND_NAME}` },
   description,
+  appleWebApp: { capable: true, title: "Artha Berkah", statusBarStyle: "default" },
   openGraph: {
     type: "website",
     locale: "id_ID",
@@ -53,7 +55,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="id" data-scroll-behavior="smooth" className={geist.variable}>
       <body>
+        {/* Izin memasang bisa datang sebelum React siap, jadi ditangkap di sini. */}
+        <script dangerouslySetInnerHTML={{ __html: 'addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.installEvent=e;dispatchEvent(new Event("install-siap"))});addEventListener("appinstalled",function(){window.installEvent=null;dispatchEvent(new Event("install-siap"))})' }} />
         {children}
+        <RegisterServiceWorker />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessSchema) }} />
       </body>
     </html>

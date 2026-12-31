@@ -1,17 +1,20 @@
-import { ActionBar } from "./action-bar";
 import { TiltEffect } from "./motion";
+import { InstallCard, OfflineNotice } from "./pwa";
 import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
+import { TabBar } from "./tab-bar";
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   return (
     <>
       <TiltEffect />
+      <OfflineNotice />
       <SiteHeader />
       <main>{children}</main>
       <SiteFooter />
-      <div className="h-[76px] lg:hidden" aria-hidden />
-      <ActionBar />
+      <div className="tab-space lg:hidden" aria-hidden />
+      <InstallCard />
+      <TabBar />
     </>
   );
 }
