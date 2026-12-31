@@ -17,6 +17,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: `${BRAND_NAME} | Rental Mobil & Travel Semarang`, template: `%s | ${BRAND_NAME}` },
   description,
+  // Alamat resmi tiap halaman: "./" mengikuti jalur halaman itu, tanpa parameter pencarian.
+  alternates: { canonical: "./" },
   appleWebApp: { capable: true, title: "Artha Berkah", statusBarStyle: "default" },
   openGraph: {
     type: "website",
