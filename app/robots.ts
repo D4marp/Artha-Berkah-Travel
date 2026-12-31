@@ -5,7 +5,8 @@ const siteUrl = SITE_URL;
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: "*", allow: "/", disallow: ["/dashboard", "/login", "/daftar"] },
+    // Halaman staf memakai noindex. Tidak ditulis di sini supaya alamatnya tidak diumumkan.
+    rules: { userAgent: "*", allow: "/" },
     sitemap: `${siteUrl}/sitemap.xml`,
   };
 }

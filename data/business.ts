@@ -24,7 +24,7 @@ export const HERO_VIDEO_MOBILE: string | null = "/hero-jateng-hp.mp4";
 export const HERO_POSTER_MOBILE = "/hero-jateng-hp.jpg";
 export const HERO_VIDEO_CREDIT: { text: string; href: string } | null = { text: "Video: Rizky Oktavian, Tom Fisk / Pexels", href: "https://www.pexels.com/video/serene-aerial-view-of-mount-sumbing-landscape-41083596/" };
 
-// Harus sama dengan biaya pengemudi di backend (backend/main.go).
+// Biaya driver per hari, ditambahkan ke harga mobil lepas kunci.
 export const DRIVER_FEE_PER_DAY = 250000;
 
 // Biaya antar per lokasi (Rp). null = belum ditetapkan, ditampilkan sebagai

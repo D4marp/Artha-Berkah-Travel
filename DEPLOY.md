@@ -26,7 +26,7 @@ Secret key memberi akses penuh ke data. Simpan hanya di Vercel, jangan di kode, 
 | `ADMIN_PASSWORD` | Minimal 12 karakter, tanpa nama usaha atau kata umum. Jangan pakai password lama |
 | `NEXT_PUBLIC_SITE_URL` | Alamat situs, diisi setelah domain aktif |
 
-3. **Settings > Functions**: pilih region Singapore (`sin1`) agar dekat dengan Supabase.
+3. Region `arn1` (Stockholm, sama dengan proyek Supabase saat ini; ganti bila database dipindah) dan pemeriksaan harian `/api/health` (supaya proyek gratis Supabase tidak dijeda karena sepi) sudah diatur di `vercel.json`.
 4. Deploy. Variabel yang diubah baru berlaku setelah **Redeploy**.
 
 ## 3. Periksa

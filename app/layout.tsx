@@ -24,9 +24,9 @@ export const metadata: Metadata = {
     type: "website",
     locale: "id_ID",
     siteName: BRAND_NAME,
-    title: `${BRAND_NAME} | Rental Mobil & Travel Semarang`,
-    description,
-    images: [{ url: "/fleet-van.jpg", width: 1600, height: 900, alt: `Armada ${BRAND_NAME} di Semarang` }],
+    // Judul dan deskripsi sengaja kosong: tiap halaman memakai miliknya sendiri saat dibagikan.
+    url: "./",
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: BRAND_NAME }],
   },
   twitter: { card: "summary_large_image" },
 };
@@ -40,7 +40,7 @@ const businessSchema = {
   url: siteUrl,
   telephone: "+6281362218168",
   logo: `${siteUrl}/apple-icon.png`,
-  image: `${siteUrl}/fleet-van.jpg`,
+  image: `${siteUrl}/og.jpg`,
   address: {
     "@type": "PostalAddress",
     streetAddress: "Jl. Sukun I No.46, Srondol Wetan, Banyumanik",
@@ -49,6 +49,7 @@ const businessSchema = {
     postalCode: "50264",
     addressCountry: "ID",
   },
+  geo: { "@type": "GeoCoordinates", latitude: -7.0642941, longitude: 110.4161471 },
   hasMap: MAPS_URL,
   openingHours: "Mo-Su 00:00-23:59",
 };

@@ -26,7 +26,7 @@ export function SiteFooter() {
         <div className="wrap grid grid-cols-2 gap-x-6 gap-y-8 py-10 max-lg:[&>:first-child]:col-span-2 max-lg:[&>:last-child]:col-span-2 lg:gap-10 lg:py-12 lg:grid-cols-[1.7fr_1fr_1fr_1.4fr]">
           <div><Logo /><p className="mt-4">{BRAND_TAGLINE}</p></div>
           <nav aria-label="Sewa mobil"><p className={head}>Sewa mobil</p><Link className={item} href="/armada">Armada dan harga</Link><Link className={item} href="/layanan">Layanan</Link></nav>
-          <nav aria-label="Bantuan"><p className={head}>Bantuan</p><Link className={item} href="/faq">Pertanyaan umum</Link><Link className={item} href="/tentang">Tentang kami</Link><Link className={item} href="/login">Masuk staf</Link></nav>
+          <nav aria-label="Bantuan"><p className={head}>Bantuan</p><Link className={item} href="/faq">Pertanyaan umum</Link><Link className={item} href="/tentang">Tentang kami</Link><Link className={item} href="/privasi">Privasi</Link><Link className={item} href="/login">Masuk staf</Link></nav>
           <div><p className={head}>Kantor, buka 24 jam</p><a className={item} href={MAPS_URL} target="_blank" rel="noreferrer"><span>{ADDRESS_LINES[0]}<br />{ADDRESS_LINES[1]}</span></a></div>
         </div>
         <div className="wrap flex flex-wrap justify-between gap-x-6 gap-y-2 pb-8 text-sm text-slate-500">

@@ -10,6 +10,7 @@ import { CheckCircleIcon } from "@/components/icons";
 import { PageMotion } from "@/components/motion";
 import { carImage, isStockPhoto } from "@/lib/images";
 import { rp } from "@/lib/rental";
+import { SITE_URL } from "@/lib/site";
 import { getCars } from "@/lib/server/cars";
 
 export const revalidate = 300;
@@ -35,8 +36,15 @@ export default async function CarPage(props: Props) {
   const driver = car.rentalType === "Dengan Sopir";
   const facts = [["Kategori", car.category], ["Kapasitas", `${car.seats} kursi`], ["Transmisi", car.transmission], ["Bahan bakar", car.fuel], ["Layanan", driver ? "Dengan driver" : "Lepas kunci atau dengan driver"]];
 
+  const breadcrumb = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [["Armada", "/armada"], [car.name, `/armada/${car.slug}`]].map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${SITE_URL}${path}` })),
+  };
+
   return (
     <PageMotion><div className="wrap pt-6 pb-20 md:pt-8">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb).replace(/</g, "\\u003c") }} />
       <Link href="/armada" className="link inline-flex min-h-11 items-center">Semua armada</Link>
       <div className="mt-5 grid items-start gap-10 lg:grid-cols-[1fr_clamp(350px,36vw,440px)] xl:gap-14">
         <div>

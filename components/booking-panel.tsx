@@ -7,9 +7,12 @@ import { rp, waLink, type Mode } from "@/lib/rental";
 import { RollingNumber } from "./motion";
 import { MinusIcon, PlusIcon, WhatsAppIcon } from "./icons";
 
-export type Plan = { mode: Mode; days: number; place: string };
-export const defaultPlan: Plan = { mode: "Lepas Kunci", days: 1, place: deliveryOptions[0].id };
+export type Plan = { mode: Mode; start: string; days: number; place: string };
+export const defaultPlan: Plan = { mode: "Lepas Kunci", start: "", days: 1, place: deliveryOptions[0].id };
 const MAX_DAYS = 30;
+
+const longDate = (iso: string) => new Date(`${iso}T00:00`).toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+const today = () => new Date().toLocaleDateString("sv-SE"); // YYYY-MM-DD menurut jam pengunjung
 
 // Rencana sewa satu mobil: pilihan, rincian biaya, lalu kirim ke WhatsApp.
 export function BookingPanel({ car, plan, onChange }: { car: Car; plan: Plan; onChange: (p: Plan) => void }) {
@@ -20,9 +23,10 @@ export function BookingPanel({ car, plan, onChange }: { car: Car; plan: Plan; on
   const base = car.price * plan.days;
   const driver = !driverIncluded && mode === "Dengan Driver" ? DRIVER_FEE_PER_DAY * plan.days : 0;
   const total = base + driver + (place.fee ?? 0);
+  const from = plan.start ? ` mulai ${longDate(plan.start)}` : "";
   const message = car.available
-    ? `saya ingin sewa ${car.name} (${mode}) selama ${plan.days} hari, serah terima: ${place.label}. Perkiraan ${rp(total)}${place.fee === null ? ", belum termasuk biaya antar" : ""}. Apakah unitnya tersedia?`
-    : `kapan ${car.name} bisa dijadwalkan? Saya butuh ${plan.days} hari (${mode}).`;
+    ? `saya ingin sewa ${car.name} (${mode}) selama ${plan.days} hari${from}, serah terima: ${place.label}. Perkiraan ${rp(total)}${place.fee === null ? ", belum termasuk biaya antar" : ""}. Apakah unitnya tersedia?`
+    : `kapan ${car.name} bisa dijadwalkan? Saya butuh ${plan.days} hari${from} (${mode}).`;
 
   return (
     <div>
@@ -37,6 +41,10 @@ export function BookingPanel({ car, plan, onChange }: { car: Car; plan: Plan; on
             </div>
           )}
         </div>
+        <label className="min-w-0">
+          <span className="label">Tanggal mulai</span>
+          <input type="date" className="field" value={plan.start} ref={(el) => { if (el) el.min = today(); }} onChange={(e) => onChange({ ...plan, start: e.target.value })} />
+        </label>
         <div>
           <span className="label" id={`${id}-hari`}>Lama sewa</span>
           <div className="flex h-12 items-center justify-between rounded-xl border border-slate-300 bg-white" role="group" aria-labelledby={`${id}-hari`}>
@@ -45,7 +53,7 @@ export function BookingPanel({ car, plan, onChange }: { car: Car; plan: Plan; on
             <button type="button" className="grid h-full w-12 place-items-center text-slate-700 hover:text-brand-700 disabled:text-slate-300" aria-label="Tambah satu hari" disabled={plan.days >= MAX_DAYS} onClick={() => onChange({ ...plan, days: plan.days + 1 })}><PlusIcon /></button>
           </div>
         </div>
-        <label className="min-w-0">
+        <label className="min-w-0 sm:col-span-2">
           <span className="label">Serah terima mobil</span>
           <select className="field" value={place.id} onChange={(e) => onChange({ ...plan, place: e.target.value })}>
             {deliveryOptions.map((d) => <option key={d.id} value={d.id}>{d.label}</option>)}

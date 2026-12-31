@@ -59,6 +59,8 @@
 
   .field { @apply h-12 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-900 transition placeholder:text-slate-400 hover:border-slate-400 focus:border-brand-600 focus:ring-4 focus:ring-brand-100 focus:outline-none disabled:bg-slate-100; }
   select.field { @apply appearance-none truncate bg-no-repeat pr-10; background-position: right .75rem center; background-size: 1.25rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23646b72' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E"); }
+  input[type="date"].field { @apply min-w-0 appearance-none px-3 text-left; }
+  input[type="date"].field::-webkit-date-and-time-value { text-align: left; }
   textarea.field { @apply h-auto py-3; }
   .label { @apply mb-1.5 block text-sm font-medium text-slate-700; }
 
