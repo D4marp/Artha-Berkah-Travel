@@ -19,6 +19,8 @@ export const metadata: Metadata = {
   description,
   // Alamat resmi tiap halaman: "./" mengikuti jalur halaman itu, tanpa parameter pencarian.
   alternates: { canonical: "./" },
+  // Bukti kepemilikan untuk Google Search Console. Jangan dihapus, verifikasinya ikut hilang.
+  verification: { google: "FNmsZsLGX0Vro3goakVTDQtZ8ZhynyqkK9c9VPDWw80" },
   appleWebApp: { capable: true, title: "Artha Berkah", statusBarStyle: "default" },
   openGraph: {
     type: "website",
