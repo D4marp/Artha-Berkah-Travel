@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ViewTransition } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -6,6 +7,7 @@ import { CarBooking } from "@/components/car-booking";
 import { BRAND_NAME } from "@/data/business";
 import { CarSpecs } from "@/components/car-specs";
 import { CheckCircleIcon } from "@/components/icons";
+import { PageMotion } from "@/components/motion";
 import { carImage, isStockPhoto } from "@/lib/images";
 import { rp } from "@/lib/rental";
 import { getCars } from "@/lib/server/cars";
@@ -34,16 +36,18 @@ export default async function CarPage(props: Props) {
   const facts = [["Kategori", car.category], ["Kapasitas", `${car.seats} kursi`], ["Transmisi", car.transmission], ["Bahan bakar", car.fuel], ["Layanan", driver ? "Dengan driver" : "Lepas kunci atau dengan driver"]];
 
   return (
-    <div className="wrap pt-6 pb-20 md:pt-8">
-      <Link href="/armada" className="link inline-block py-2">Semua armada</Link>
-      <div className="mt-5 grid items-start gap-10 lg:grid-cols-[1fr_440px] xl:gap-14">
+    <PageMotion><div className="wrap pt-6 pb-20 md:pt-8">
+      <Link href="/armada" className="link inline-flex min-h-11 items-center">Semua armada</Link>
+      <div className="mt-5 grid items-start gap-10 lg:grid-cols-[1fr_clamp(350px,36vw,440px)] xl:gap-14">
         <div>
           <h1 className="h1">{car.name}</h1>
           <p className="mt-4 text-xl tabular-nums"><strong className="font-semibold text-slate-900">{rp(car.price)}</strong> per hari{driver && ", termasuk driver"}</p>
           <CarSpecs car={car} className="mt-4" />
-          <div className="relative mt-7 aspect-[16/10] overflow-hidden rounded-3xl bg-slate-100">
+          <ViewTransition name={`car-${car.slug}`} share="car" default="none">
+          <div className="tilt relative mt-7 aspect-[16/10] overflow-hidden rounded-3xl bg-slate-100" data-tilt="4">
             <Image {...carImage(car.image)} alt={isStockPhoto(car.image) ? "" : car.name} fill preload sizes="(max-width: 1024px) 100vw, 740px" className="object-cover" />
           </div>
+          </ViewTransition>
           {isStockPhoto(car.image) && <p className="mt-2 text-sm text-slate-500">Foto hanya ilustrasi, bukan unit yang disewakan.</p>}
         </div>
         <aside className="card p-5 shadow-card md:p-7 lg:sticky lg:top-[88px]">
@@ -63,6 +67,6 @@ export default async function CarPage(props: Props) {
           </section>
         )}
       </div>
-    </div>
+    </div></PageMotion>
   );
 }

@@ -13,3 +13,6 @@ next-env.d.ts
 
 # Sisa backend Go lama di komputer ini (kodenya ada di riwayat git)
 backend/
+
+# Salinan berkas env dengan nama apa pun
+*env.vercel*

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ArrowIcon, BriefcaseIcon, CalendarIcon, CarIcon, FlightIcon, GroupsIcon } from "@/components/icons";
+import { PageMotion } from "@/components/motion";
 import { PageHead } from "@/components/site-shell";
 import { TripList } from "@/components/trip-list";
 import { waLink } from "@/lib/rental";
@@ -16,13 +17,13 @@ const services = [
 
 export default function LayananPage() {
   return (
-    <>
+    <PageMotion>
       <PageHead title="Layanan">Sampaikan tujuan, tanggal, dan jumlah penumpang. Kami bantu pilihkan mobilnya.</PageHead>
-      <ul className="wrap grid gap-4 pb-16 md:pb-24 lg:grid-cols-6">
+      <ul className="scene wrap grid gap-4 pb-16 md:pb-24 lg:grid-cols-6">
         {services.map(([Icon, title, text], i) => (
-          <li key={title} className={i < 2 ? "lg:col-span-3" : "lg:col-span-2"}>
-            <a className="group card flex h-full flex-col p-6 transition hover:-translate-y-1 hover:shadow-card md:p-8" href={waLink(`saya ingin tanya layanan ${title.toLowerCase()}.`)} target="_blank" rel="noreferrer">
-              <span className="icon-tile"><Icon className="size-6" /></span>
+          <li key={title} className={`reveal ${i < 2 ? "lg:col-span-3" : "lg:col-span-2"}`}>
+            <a data-tilt="7" className="tilt group card flex h-full flex-col p-6 hover:shadow-card md:p-8" href={waLink(`saya ingin tanya layanan ${title.toLowerCase()}.`)} target="_blank" rel="noreferrer">
+              <span className="lift icon-tile"><Icon className="size-6" /></span>
               <h2 className="mt-8 text-2xl tracking-[-0.03em]">{title}</h2>
               <p className="mt-2 mb-6 max-w-lg leading-relaxed">{text}</p>
               <span className="mt-auto inline-flex items-center gap-1.5 font-medium text-brand-700">Tanya layanan ini <ArrowIcon className="size-5 transition-transform group-hover:translate-x-1" /></span>
@@ -32,6 +33,6 @@ export default function LayananPage() {
       </ul>
       <TripList />
       <div className="h-16 md:h-24" />
-    </>
+    </PageMotion>
   );
 }

@@ -15,7 +15,7 @@ export function ContactForm() {
       <h2 className="h3">Tulis rencana Anda</h2>
       <label><span className="label">Nama</span><input className="field" name="name" autoComplete="name" required /></label>
       <label><span className="label">Tujuan, tanggal, dan jumlah penumpang</span><textarea className="field" name="message" rows={5} required /></label>
-      <button className="btn btn-lg btn-primary "><WhatsAppIcon /> Lanjutkan di WhatsApp</button>
+      <button data-cta className="btn btn-lg btn-primary"><WhatsAppIcon /> Lanjutkan di WhatsApp</button>
     </form>
   );
 }

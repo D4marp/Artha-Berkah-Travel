@@ -4,6 +4,7 @@ import { useId } from "react";
 import { DRIVER_FEE_PER_DAY, deliveryOptions } from "@/data/business";
 import type { Car } from "@/data/cars";
 import { rp, waLink, type Mode } from "@/lib/rental";
+import { RollingNumber } from "./motion";
 import { MinusIcon, PlusIcon, WhatsAppIcon } from "./icons";
 
 export type Plan = { mode: Mode; days: number; place: string };
@@ -53,9 +54,9 @@ export function BookingPanel({ car, plan, onChange }: { car: Car; plan: Plan; on
       </div>
       <div className="mt-5 flex items-end justify-between gap-4 border-t border-slate-200 pt-5">
         <p className="text-sm leading-snug text-slate-600">Perkiraan total<br />{mode === "Dengan Driver" ? "termasuk driver" : "tanpa driver"}{place.fee === null && ", belum biaya antar"}</p>
-        <p className="text-3xl font-semibold tracking-[-0.04em] whitespace-nowrap text-slate-900 tabular-nums" aria-live="polite">{rp(total)}</p>
+        <p className="text-3xl font-semibold tracking-[-0.04em] whitespace-nowrap text-slate-900 tabular-nums" aria-live="polite"><RollingNumber value={rp(total)} /></p>
       </div>
-      <a className="btn btn-lg btn-primary mt-4 w-full" href={waLink(message)} target="_blank" rel="noreferrer"><WhatsAppIcon /> {car.available ? "Pesan via WhatsApp" : "Tanya jadwal"}</a>
+      <a data-cta className="btn btn-lg btn-primary mt-4 w-full" href={waLink(message)} target="_blank" rel="noreferrer"><WhatsAppIcon /> {car.available ? "Pesan via WhatsApp" : "Tanya jadwal"}</a>
       <p className="mt-3 text-sm text-slate-500">Belum termasuk BBM, tol, dan parkir. Harga akhir dikonfirmasi sebelum Anda membayar.</p>
     </div>
   );

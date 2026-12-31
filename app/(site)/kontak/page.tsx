@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact-form";
+import { PageMotion } from "@/components/motion";
 import { PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/icons";
 import { PageHead } from "@/components/site-shell";
 import { ADDRESS_LINES, BRAND_NAME, MAPS_EMBED_URL, MAPS_URL, PHONE_DISPLAY, PHONE_HREF } from "@/data/business";
@@ -9,7 +10,7 @@ export const metadata: Metadata = { title: "Kontak & Lokasi", description: `Hubu
 
 export default function KontakPage() {
   return (
-    <>
+    <PageMotion>
       <PageHead title="Kontak">Paling cepat lewat WhatsApp. Telepon juga aktif 24 jam, setiap hari.</PageHead>
       <section className="wrap grid items-start gap-6 pb-16 md:pb-24 lg:grid-cols-2">
         <div className="grid gap-4">
@@ -22,6 +23,6 @@ export default function KontakPage() {
         </div>
         <ContactForm />
       </section>
-    </>
+    </PageMotion>
   );
 }

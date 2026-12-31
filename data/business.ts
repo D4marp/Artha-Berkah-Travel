@@ -19,6 +19,9 @@ export const ADDRESS_LINES = ["Jl. Sukun I No.46, Srondol Wetan", "Banyumanik, S
 export const HERO_VIDEO: string | null = "/hero-jateng.mp4";
 // Bingkai pertama video: dasar tampilan sebelum video siap, dan cadangan bila video gagal/dimatikan.
 export const HERO_POSTER = "/hero-jateng.jpg";
+// Potongan tegak untuk ponsel: lebih ringan dan gunungnya tidak terpotong.
+export const HERO_VIDEO_MOBILE: string | null = "/hero-jateng-hp.mp4";
+export const HERO_POSTER_MOBILE = "/hero-jateng-hp.jpg";
 export const HERO_VIDEO_CREDIT: { text: string; href: string } | null = { text: "Video: Rizky Oktavian, Tom Fisk / Pexels", href: "https://www.pexels.com/video/serene-aerial-view-of-mount-sumbing-landscape-41083596/" };
 
 // Harus sama dengan biaya pengemudi di backend (backend/main.go).
