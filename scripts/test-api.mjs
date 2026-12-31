@@ -9,7 +9,7 @@ const ok = (name, pass, info = "") => {
   console.log(`${pass ? "LULUS" : "GAGAL"}  ${name}${pass ? "" : `  ${JSON.stringify(info)}`}`);
 };
 const call = async (method, path, { token, body, raw } = {}) => {
-  const res = await fetch(`${BASE}/api${path}`, { method, headers: { ...(raw ? {} : { "Content-Type": "application/json" }), ...(token ? { Authorization: `Bearer ${token}` } : {}) }, body: raw ?? (body === undefined ? undefined : JSON.stringify(body)) });
+  const res = await fetch(`${BASE}/api${path}`, { method, headers: { "X-Real-IP": "tes-api", ...(raw ? {} : { "Content-Type": "application/json" }), ...(token ? { Authorization: `Bearer ${token}` } : {}) }, body: raw ?? (body === undefined ? undefined : JSON.stringify(body)) });
   const text = await res.text();
   let data = null;
   try { data = JSON.parse(text); } catch {}
@@ -91,7 +91,7 @@ const page = await fetch(`${BASE}/armada/${slug}`);
 ok("mobil baru punya halaman", page.status === 200, page.status);
 await expect("hapus mobil", 204, "DELETE", `/cars/${slug}`, { token });
 await expect("hapus mobil dua kali", 404, "DELETE", `/cars/${slug}`, { token });
-await expect("pesanan memang tidak ada", 404, "GET", "/bookings");
+await expect("booking tertutup untuk umum", 401, "GET", "/bookings");
 
 if (!process.env.SKIP_RATE_LIMIT) {
   const codes = await Promise.all(Array.from({ length: 12 }, () => call("POST", "/auth/login", { body: { username: "tidak-ada", password: "x" } }).then((r) => r.status)));

@@ -7,7 +7,8 @@ export const metadata: Metadata = { title: "Privasi", description: `Data apa yan
 
 // Harus sesuai dengan cara kerja website. Perbarui bila menambah analitik, formulir, atau layanan lain.
 const sections = [
-  ["Saat Anda memesan", "Rencana sewa dan isi formulir kontak tidak disimpan di website ini. Keduanya disusun menjadi pesan yang Anda kirim sendiri lewat WhatsApp, lalu berlaku kebijakan privasi WhatsApp."],
+  ["Saat Anda memesan", "Rencana sewa dan isi formulir kontak yang Anda isi di website tidak langsung tersimpan. Keduanya disusun menjadi pesan yang Anda kirim sendiri lewat WhatsApp, lalu berlaku kebijakan privasi WhatsApp."],
+  ["Setelah booking disepakati", "Kami mencatat nama, nomor WhatsApp, jadwal, rute, dan pembayaran Anda di catatan internal untuk menjalankan sewa dan pembukuan. Hanya pengelola dan staf kami yang bisa membukanya."],
   ["Dokumen sewa", "KTP, SIM, atau dokumen lain tidak pernah diminta lewat website. Keperluan dokumen dibicarakan langsung dengan kami saat pemesanan."],
   ["Yang tersimpan di perangkat Anda", "Salinan halaman agar website tetap terbuka saat tidak ada koneksi, dan catatan bila Anda menutup ajakan pemasangan. Anda bisa menghapusnya lewat pengaturan browser."],
   ["Layanan lain", "Website ini berjalan di Vercel dan Supabase, yang memproses data teknis seperti alamat IP untuk menjalankan dan mengamankannya. Peta di halaman Kontak dimuat dari Google Maps. Website ini tidak memasang iklan atau pelacak."],

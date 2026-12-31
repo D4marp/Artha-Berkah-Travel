@@ -5,7 +5,7 @@ Situs, dashboard, dan API berjalan di satu proyek Vercel. Tidak perlu VPS.
 ## 1. Supabase
 
 1. Buat proyek baru, pilih region Singapore.
-2. Buka **SQL Editor**, tempel isi `supabase/schema.sql`, lalu jalankan. Aman dijalankan ulang.
+2. Buka **SQL Editor**, jalankan isi `supabase/schema.sql`, lalu `supabase/operasional.sql` (booking, pembukuan, perbaikan, sparepart). Keduanya aman dijalankan ulang.
 3. Opsional: periksa harga di `supabase/seed.sql`, lalu jalankan untuk mengisi 13 mobil awal. Bila dilewati, tambahkan mobil lewat dashboard.
 4. Buka **Project Settings > API Keys**. Catat Project URL dan **secret key** (`sb_secret_...`).
 
@@ -39,4 +39,4 @@ Secret key memberi akses penuh ke data. Simpan hanya di Vercel, jangan di kode, 
 
 - **Login gagal dengan pesan server belum siap (503):** ada variabel yang kosong atau terlalu lemah.
 - **Semua orang keluar dari dashboard:** `AUTH_SECRET` atau `ADMIN_PASSWORD` berubah. Login lagi.
-- **Cadangan data:** paket gratis Supabase tidak menyediakan backup otomatis yang bisa diunduh. Ekspor tabel `cars` secara berkala dari Table Editor.
+- **Cadangan data:** paket gratis Supabase tidak menyediakan backup otomatis yang bisa diunduh. Ekspor semua tabel secara berkala dari Table Editor, terutama `transactions` dan `bookings`. Pembukuan juga bisa diunduh untuk Excel dari dashboard.

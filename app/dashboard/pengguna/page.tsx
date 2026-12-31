@@ -107,8 +107,8 @@ function Manager({ user, flash, onUnauthorized }: FrameContext) {
         <div className="flex flex-wrap items-center gap-3">
           <label className="flex items-center gap-2 text-sm font-semibold text-slate-700">Peran
             <select value={role} onChange={(e) => setRole(e.target.value as "staff" | "admin")} className="field w-auto">
-              <option value="staff">Staf (aktif/nonaktifkan unit)</option>
-              <option value="admin">Administrator (akses penuh)</option>
+              <option value="staff">Staf (booking, perbaikan, sparepart)</option>
+              <option value="admin">Administrator (akses penuh, termasuk pembukuan)</option>
             </select>
           </label>
           <button className="btn btn-primary" onClick={createInvite} disabled={busy}><UserPlusIcon /> {busy ? "Membuat..." : "Buat kode undangan"}</button>

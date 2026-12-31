@@ -12,6 +12,7 @@ export type RegisterResult = "admin" | "staff" | "invalid" | "taken";
 
 export interface Store {
   kind: "supabase" | "lokal";
+  db?: SupabaseClient; // dipakai lib/server/ops.ts, hanya ada di Supabase
   listCars(): Promise<Car[]>;
   createCar(car: Car): Promise<Car | "taken">;
   updateCar(slug: string, patch: Partial<Car>): Promise<Car | null>;
@@ -39,6 +40,7 @@ function supabaseStore(db: SupabaseClient): Store {
   };
   return {
     kind: "supabase",
+    db,
     async listCars() {
       return (check(await db.from("cars").select(CAR_COLUMNS).order("id")) ?? []).map((c) => fromApi(c as ApiCar));
     },

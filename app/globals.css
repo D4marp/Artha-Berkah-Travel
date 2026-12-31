@@ -59,8 +59,8 @@
 
   .field { @apply h-12 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-base text-slate-900 transition placeholder:text-slate-400 hover:border-slate-400 focus:border-brand-600 focus:ring-4 focus:ring-brand-100 focus:outline-none disabled:bg-slate-100; }
   select.field { @apply appearance-none truncate bg-no-repeat pr-10; background-position: right .75rem center; background-size: 1.25rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23646b72' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E"); }
-  input[type="date"].field { @apply min-w-0 appearance-none px-3 text-left; }
-  input[type="date"].field::-webkit-date-and-time-value { text-align: left; }
+  input:is([type="date"], [type="datetime-local"]).field { @apply min-w-0 appearance-none px-3 text-left; }
+  input:is([type="date"], [type="datetime-local"]).field::-webkit-date-and-time-value { text-align: left; }
   textarea.field { @apply h-auto py-3; }
   .label { @apply mb-1.5 block text-sm font-medium text-slate-700; }
 
@@ -74,7 +74,16 @@
   .panel { @apply overflow-hidden rounded-2xl border border-slate-200 bg-white; }
   .status { @apply inline-flex items-center rounded-full px-2.5 py-1 text-sm font-medium whitespace-nowrap; }
   .status.green, .status.gold { @apply bg-brand-50 text-brand-800; }
+  .status.amber { @apply bg-amber-50 text-amber-900; }
+  .status.red { @apply bg-red-50 text-red-800; }
   .status.gray { @apply bg-slate-100 text-slate-600; }
+  .sheet { @apply m-auto w-[calc(100%-2rem)] max-w-2xl rounded-3xl bg-white p-5 text-slate-600 shadow-xl md:p-7; max-height: calc(100dvh - 2rem); overscroll-behavior: contain; }
+  .sheet::backdrop { background: rgb(8 9 10 / .5); }
+  .rows { @apply divide-y divide-slate-200; }
+  .table { @apply w-full text-left tabular-nums; }
+  .table th { @apply px-5 py-3 text-sm font-medium text-slate-500; }
+  .table td { @apply border-t border-slate-200 px-5 py-3 text-slate-900; }
+  .table :is(th, td):not(:first-child) { @apply text-right whitespace-nowrap; }
   .empty-state { @apply px-5 py-12 text-center text-slate-500; }
 }
 

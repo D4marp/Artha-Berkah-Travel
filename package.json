@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
-    "test:api": "node scripts/test-api.mjs"
+    "test:api": "node scripts/test-api.mjs",
+    "test:ops": "node scripts/test-operasional.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.121.0",
